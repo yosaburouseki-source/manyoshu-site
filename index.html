@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>万葉集 詠み人別テキスト ダウンロード</title>
+  <style>
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      max-width: 920px;
+      margin: 32px auto;
+      padding: 0 16px;
+      line-height: 1.6;
+      color: #222;
+      background: #faf9f6;
+    }
+    /* ▼ 追加：工房案内バナー用スタイル */
+    .kobo-banner {
+      background: #f3efe6;
+      border: 1px solid #d6cfc2;
+      border-left: 5px solid #5c4b3b;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kobo-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #3a2e25;
+    }
+    .kobo-desc {
+      font-size: 0.88rem;
+      color: #555;
+      margin-top: 2px;
+    }
+    .kobo-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .kobo-btn {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: #5c4b3b;
+      color: #fff;
+    }
+    .kobo-btn.sub {
+      background: #fff;
+      color: #5c4b3b;
+      border: 1px solid #5c4b3b;
+    }
+    /* ▲ 追加ここまで */
+    h1 { margin-bottom: 6px; }
+    .meta { color: #555; font-size: 0.92rem; margin-bottom: 20px; }
+    .controls { display: flex; gap: 12px; margin-bottom: 16px; }
+    input[type="search"] {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid #ddd;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e5e5e5;
+      text-align: left;
+    }
+    th { background: #f0ede6; }
+    .btn {
+      display: inline-block;
+      padding: 5px 10px;
+      margin-right: 6px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      border: 1px solid #333;
+      color: #fff;
+      background: #333;
+      cursor: pointer;
+    }
+    .btn.secondary {
+      background: #fff;
+      color: #333;
+    }
+    #preview {
+      margin-top: 24px;
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 16px;
+      white-space: pre-wrap;
+      max-height: 420px;
+      overflow: auto;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- ▼ 追加：工房案内バナー -->
+  <div class="kobo-banner" role="region" aria-label="工房案内">
+    <div>
+      <div class="kobo-title">大阪の長屋工房・与三郎（住吉区）</div>
+      <div class="kobo-desc">文学アーカイブ・Mixed-Media絵画・手仕事・歌と語りのマガジンはこちら</div>
+    </div>
+    <div class="kobo-links">
+      <a class="kobo-btn" href="https://note.com/rapid_flax1230/m/me224d768ccb4" target="_blank" rel="noopener noreferrer">
+        noteマガジンを見る
+      </a>
+      <a class="kobo-btn sub" href="https://nagayakobo.stores.jp/" target="_blank" rel="noopener noreferrer">
+        STORESショップ
+      </a>
+    </div>
+  </div>
+  <!-- ▲ 追加ここまで -->
+
+  <h1>万葉集 詠み人別テキスト ダウンロード</h1>
+  <p class="meta" id="summary">読み込み中...</p>
+
+  <div class="controls">
+    <input type="search" id="searchInput" placeholder="詠み人名で絞り込み（例: 人麻呂、家持）">
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>順位</th>
+        <th>詠み人</th>
+        <th>首数</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody id="listBody"></tbody>
+  </table>
+
+  <h2 style="margin-top: 28px;">プレビュー</h2>
+  <div id="preview">「プレビュー」を押すと、ここにテキストが表示されます。</div>
+
+  <script>
+    const baseDir = "./検索結果/";
+    let records = [];
+
+    function parseSummary(text) {
+      const lines = text.split(/\r?\n/);
+      const items = [];
+      for (const line of lines) {
+        // 例: 1位. 柿本人麻呂 | 12首 | ファイル: 柿本人麻呂.txt
+        const m = line.match(/^\s*(\d+)位\.\s*(.+?)\s*\|\s*(\d+)首\s*\|\s*ファイル:\s*(.+?)\s*$/);
+        if (m) {
+          items.push({
+            rank: Number(m[1]),
+            poet: m[2],
+            count: Number(m[3]),
+            file: m[4]
+          });
+        }
+      }
+      return items;
+    }
+
+    function renderTable(filterText = "") {
+      const q = filterText.trim();
+      const tbody = document.getElementById("listBody");
+      tbody.innerHTML = "";
+
+      const filtered = q ? records.filter(r => r.poet.includes(q)) : records;
+      for (const r of filtered) {
+        const tr = document.createElement("tr");
+        const encodedFile = encodeURIComponent(r.file);
+
+        const tdRank = document.createElement("td");
+        tdRank.textContent = `${r.rank}位`;
+
+        const tdPoet = document.createElement("td");
+        tdPoet.textContent = r.poet;
+
+        const tdCount = document.createElement("td");
+        tdCount.textContent = `${r.count}首`;
+
+        const tdAct = document.createElement("td");
+
+        const previewBtn = document.createElement("button");
+        previewBtn.type = "button";
+        previewBtn.className = "btn secondary";
+        previewBtn.textContent = "プレビュー";
+        previewBtn.addEventListener("click", async () => {
+          const res = await fetch(baseDir + encodedFile);
+          document.getElementById("preview").textContent = res.ok
+            ? await res.text()
+            : "ファイルを読み込めませんでした。";
+        });
+
+        const dlLink = document.createElement("a");
+        dlLink.className = "btn";
+        dlLink.href = baseDir + encodedFile;
+        dlLink.setAttribute("download", r.file);
+        dlLink.textContent = "ダウンロード";
+
+        tdAct.appendChild(previewBtn);
+        tdAct.appendChild(dlLink);
+
+        tr.appendChild(tdRank);
+        tr.appendChild(tdPoet);
+        tr.appendChild(tdCount);
+        tr.appendChild(tdAct);
+        tbody.appendChild(tr);
+      }
+    }
+
+    async function init() {
+      const res = await fetch(baseDir + encodeURIComponent("検索結果一覧.txt"));
+      if (!res.ok) {
+        document.getElementById("summary").textContent = "検索結果一覧.txt を読み込めませんでした。ローカルサーバー経由で開いてください。";
+        return;
+      }
+      const text = await res.text();
+      records = parseSummary(text);
+      document.getElementById("summary").textContent = `収録詠み人: ${records.length}名`;
+      renderTable();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      renderTable(e.target.value);
+    });
+
+    init();
+  </script>
+</body>
+</html>
