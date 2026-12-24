@@ -361,15 +361,18 @@
         const rank = item.rank ?? item.順位 ?? (idx + 1);
         const count = Number(item.count ?? item.poem_count ?? item.首数 ?? 0);
         const file = item.file || item.filename || item.path || `${name}.txt`;
-        return { rank, name, count, file };
+        const url = item.url || "";
+        return { rank, name, count, file, url };
       });
     }
 
-    function fileUrl(file) {
-      if (/^https?:\/\//i.test(file)) return file;
-      const clean = String(file).replace(/^\.?\/*/, "");
+    function fileUrl(p) {
+      const rawUrl = p.url || p.file || "";
+      if (/^https?:\/\//i.test(rawUrl)) return rawUrl;
+      const clean = String(rawUrl).replace(/^\.?\/*/, "");
       const rel = clean.startsWith("検索結果/") ? clean : `検索結果/${clean}`;
       return encodeURI(`./${rel}`);
+    }I(`./${rel}`);
     }
 
     async function fetchPoetText(p) {
