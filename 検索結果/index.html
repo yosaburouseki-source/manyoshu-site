@@ -3,532 +3,449 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>万葉集 詠み人別テキスト ダウンロード</title>
+  <title>万葉集 与三郎工房（nagayakobo）</title>
   <style>
-    :root {
-      --bg: #f5f2eb;
-      --surface: #ffffff;
-      --surface-soft: #ede7dc;
-      --ink: #22201d;
-      --muted: #5d584f;
-      --border: #d6cfc2;
-      --accent: #2f5241;
-      --accent-ink: #ffffff;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      height: 100%;
+    * { box-sizing: border-box; }
+    body {
       margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: #f4f3ef;
+      color: #1f2937;
     }
-
-    .app {
-      max-width: 1380px;
-      height: 100vh;
-      margin: 0 auto;
-      padding: 12px 18px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    header {
+      background: #1f2937;
+      color: #ffffff;
+      padding: 14px 20px;
+      border-bottom: 3px solid #1f5138;
     }
-
-    /* 上部：与三郎工房の紹介帯 */
-    .kobo-intro {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 16px;
-      padding: 9px 14px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      flex-shrink: 0;
-    }
-
-    .kobo-text {
-      font-size: 0.88rem;
-      line-height: 1.5;
-      color: var(--ink);
-    }
-
-    .kobo-text strong {
-      font-weight: 700;
-    }
-
-    .kobo-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .kobo-links a {
-      font-size: 0.82rem;
-      text-decoration: none;
-      padding: 4px 10px;
-      border-radius: 5px;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      background: var(--surface);
-      font-weight: 600;
-    }
-
-    .kobo-links a.primary {
-      background: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    .top-meta {
+    .header-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
+    }
+    .site-banner {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .header-links {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .header-links a {
+      padding: 5px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      text-decoration: none;
       font-size: 0.9rem;
-      color: var(--muted);
-      flex-shrink: 0;
+      color: #111827;
+      background: #f9fafb;
+      font-weight: 600;
     }
-
+    .header-links a:hover {
+      background: #e5e7eb;
+    }
+    .meta {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      color: #e5e7eb;
+    }
     .layout {
-      flex: 1 1 0;
-      min-height: 0;
       display: grid;
-      grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+      grid-template-columns: 320px 1fr;
       gap: 16px;
+      max-width: 1280px;
+      margin: 16px auto;
+      padding: 0 16px;
+      align-items: start;
     }
-
-    /* 左：詠み人一覧 */
     .sidebar {
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: #ffffff;
+      border: 1px solid #d1d5db;
       border-radius: 8px;
-      overflow: hidden;
+      padding: 12px;
     }
-
-    .search-box {
-      padding: 10px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-soft);
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .search-row {
-      display: flex;
-      gap: 6px;
-    }
-
-    #searchInput {
-      flex: 1;
-      min-width: 0;
-      padding: 9px 11px;
+    #q {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #9ca3af;
+      border-radius: 6px;
       font-size: 0.95rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--surface);
-      color: var(--ink);
+      margin-bottom: 8px;
     }
-
-    .clear-btn {
-      padding: 0 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 0.85rem;
+    .hit-summary {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1f5138;
+      margin-bottom: 4px;
+    }
+    .search-status {
+      font-size: 0.78rem;
+      color: #4b5563;
+      margin-bottom: 8px;
+    }
+    .list {
+      max-height: 68vh;
+      overflow-y: auto;
+      border-top: 1px solid #e5e7eb;
+    }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 8px;
+      border-bottom: 1px solid #f3f4f6;
       cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .item:hover {
+      background: #f3f4f6;
+    }
+    .item.active {
+      background: #e6f0ea;
+      font-weight: 700;
+    }
+    .count {
+      color: #4b5563;
+      font-size: 0.82rem;
       white-space: nowrap;
     }
-
-    .search-hint {
-      font-size: 0.78rem;
-      color: var(--muted);
+    .viewer {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 16px 20px;
+      min-height: 72vh;
     }
-
-    .poet-list {
-      flex: 1 1 0;
-      min-height: 0;
-      overflow-y: auto;
-    }
-
-    .poet-item {
-      width: 100%;
+    .viewer-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 11px 13px;
-      border: 0;
-      border-bottom: 1px solid #ece7dd;
-      background: var(--surface);
-      color: var(--ink);
-      text-align: left;
-      cursor: pointer;
-      font-size: 0.94rem;
-    }
-
-    .poet-item:hover {
-      background: #faf8f4;
-    }
-
-    .poet-item.active {
-      background: #e6efe9;
-      font-weight: 700;
-    }
-
-    .poet-name {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .poet-badge {
-      flex-shrink: 0;
-      font-size: 0.75rem;
-      padding: 1px 6px;
-      border-radius: 4px;
-      background: #e8efe9;
-      color: var(--accent);
-      margin-left: 6px;
-    }
-
-    .poet-count {
-      flex-shrink: 0;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    /* 右：歌の内容表示 */
-    .content-pane {
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .content-header {
-      padding: 14px 18px 12px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-      flex-shrink: 0;
-    }
-
-    .content-title {
-      margin: 0 0 10px;
-      font-size: 1.2rem;
-      line-height: 1.4;
-    }
-
-    .content-actions {
-      display: flex;
+      gap: 12px;
       flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .viewer-title {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+    .actions {
+      display: flex;
       gap: 8px;
     }
-
-    button.action-btn {
-      cursor: pointer;
-      border-radius: 6px;
+    button {
       padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid #9ca3af;
+      background: #ffffff;
+      color: #111827;
       font-size: 0.9rem;
-      border: 1px solid var(--accent);
-      background: var(--surface);
-      color: var(--accent);
+      cursor: pointer;
+    }
+    button.primary {
+      background: #1f5138;
+      border-color: #1f5138;
+      color: #ffffff;
       font-weight: 600;
     }
-
-    button.action-btn.primary {
-      background: var(--accent);
-      color: var(--accent-ink);
+    .song-hit-info {
+      font-size: 0.85rem;
+      color: #1f5138;
+      background: #e6f0ea;
+      border: 1px solid #b7d3c2;
+      border-radius: 6px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      display: none;
     }
-
-    .content-body {
-      flex: 1 1 0;
-      min-height: 0;
-      overflow-y: auto;
-      padding: 18px 22px;
+    pre {
+      margin: 0;
+      padding: 14px;
+      background: #fafaf8;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
       white-space: pre-wrap;
       word-break: break-word;
-      font-size: 0.98rem;
-      line-height: 1.85;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      max-height: 65vh;
+      overflow-y: auto;
     }
-
-    mark {
-      background: #fff099;
-      color: inherit;
+    mark.hl {
+      background: #fef08a;
+      color: #111827;
       padding: 0 2px;
-      border-radius: 2px;
+      border-radius: 3px;
+      font-weight: 700;
     }
-
+    .match-block {
+      background: #fffdf0;
+      border-left: 4px solid #eab308;
+      padding: 6px 10px;
+      margin: 6px 0;
+      border-radius: 4px;
+    }
+    .section-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #4b5563;
+      margin: 10px 0 4px;
+    }
     @media (max-width: 820px) {
-      html, body {
-        height: auto;
-      }
-      .app {
-        height: auto;
-        min-height: 100vh;
-      }
-      .layout {
-        grid-template-columns: 1fr;
-      }
-      .poet-list {
-        max-height: 240px;
-      }
-      .content-body {
-        min-height: 360px;
-      }
+      .layout { grid-template-columns: 1fr; }
+      .list { max-height: 260px; }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="kobo-intro">
-      <div class="kobo-text">
-        <strong>萬葉集　与三郎工房（nagayakobo）</strong> — 大阪・住吉の木造長屋から届ける文学アーカイブ、版画・ミクストメディア絵画、手仕事と歌と語りの小さなサロン。
+  <header>
+    <div class="header-row">
+      <div class="site-banner">
+        <strong>万葉集 与三郎工房（nagayakobo）</strong> — 大阪・住吉の木造長屋から届ける文学アーカイブ、版画・ミクストメディア絵画、手仕事と歌と語りの小さなサロン。
       </div>
-      <div class="kobo-links">
-        <a class="primary" href="https://note.com/rapid_flax1230/m/me224d768ccb4" target="_blank" rel="noopener">noteマガジン</a>
-        <a href="https://nagayakobo.stores.jp/" target="_blank" rel="noopener">STORES</a>
+      <div class="header-links">
+        <a href="https://note.com/rapid_flax1230" target="_blank" rel="noopener noreferrer">noteマガジン</a>
+        <a href="https://nagayakobo.stores.jp" target="_blank" rel="noopener noreferrer">STORES</a>
       </div>
-    </header>
-
-    <div class="top-meta">
-      <span id="countLabel">詠み人: 読み込み中...</span>
-      <span id="statusLabel"></span>
     </div>
+    <div id="meta" class="meta">読み込み中...</div>
+  </header>
 
-    <div class="layout">
-      <aside class="sidebar">
-        <div class="search-box">
-          <div class="search-row">
-            <input type="search" id="searchInput" placeholder="キーワードで絞込（歌人名・歌の語句）">
-            <button type="button" class="clear-btn" id="clearBtn">クリア</button>
-          </div>
-          <div class="search-hint" id="searchHint">歌人名に加え、右ページの本文語句からも絞り込みます</div>
-        </div>
-        <div class="poet-list" id="poetList"></div>
-      </aside>
+  <div class="layout">
+    <aside class="sidebar">
+      <input id="q" type="search" placeholder="詠み人名・本文の文字で検索...">
+      <div id="hitSummary" class="hit-summary">ヒット：0名</div>
+      <div id="searchStatus" class="search-status">本文インデックス準備中...</div>
+      <div id="list" class="list"></div>
+    </aside>
 
-      <main class="content-pane">
-        <div class="content-header">
-          <h2 class="content-title" id="selectedTitle">詠み人を選択してください</h2>
-          <div class="content-actions">
-            <button type="button" class="action-btn" id="copyBtn">コピー</button>
-            <button type="button" class="action-btn primary" id="downloadBtn">テキスト保存 (.txt)</button>
-          </div>
+    <main class="viewer">
+      <div class="viewer-head">
+        <h2 id="poetTitle" class="viewer-title">詠み人を選択してください</h2>
+        <div class="actions">
+          <button id="copyBtn" type="button">コピー</button>
+          <button id="saveBtn" class="primary" type="button">テキスト保存 (.txt)</button>
         </div>
-        <div class="content-body" id="contentBody">左の一覧から詠み人を選ぶと、ここに歌の内容が表示されます。</div>
-      </main>
-    </div>
+      </div>
+      <div id="songHitInfo" class="song-hit-info"></div>
+      <pre id="content">左の一覧から詠み人を選ぶと、ここにテキストが表示されます。</pre>
+    </main>
   </div>
 
   <script>
-    const INDEX_URL = "./検索結果/index.json";
-    const poetListEl = document.getElementById("poetList");
-    const searchInput = document.getElementById("searchInput");
-    const clearBtn = document.getElementById("clearBtn");
-    const searchHint = document.getElementById("searchHint");
-    const countLabel = document.getElementById("countLabel");
-    const statusLabel = document.getElementById("statusLabel");
-    const selectedTitle = document.getElementById("selectedTitle");
-    const contentBody = document.getElementById("contentBody");
-    const copyBtn = document.getElementById("copyBtn");
-    const downloadBtn = document.getElementById("downloadBtn");
-
     let poets = [];
-    let currentPoet = null;
+    let current = null;
     let currentText = "";
-    let searchSeq = 0;
     const textCache = new Map();
 
-    function normalizeData(raw) {
-      const list = Array.isArray(raw) ? raw : (raw.poets || raw.items || []);
-      return list.map((item, idx) => {
-        const name = item.poet || item.name || item.詠み人 || "";
-        const rank = item.rank ?? item.順位 ?? (idx + 1);
-        const count = Number(item.count ?? item.poem_count ?? item.首数 ?? 0);
-        const file = item.file || item.filename || item.path || `${name}.txt`;
-        const url = item.url || "";
-        return { rank, name, count, file, url };
-      });
+    const metaEl = document.getElementById("meta");
+    const qEl = document.getElementById("q");
+    const hitSummaryEl = document.getElementById("hitSummary");
+    const statusEl = document.getElementById("searchStatus");
+    const listEl = document.getElementById("list");
+    const titleEl = document.getElementById("poetTitle");
+    const songHitInfoEl = document.getElementById("songHitInfo");
+    const contentEl = document.getElementById("content");
+    const copyBtn = document.getElementById("copyBtn");
+    const saveBtn = document.getElementById("saveBtn");
+
+    function toFetchUrl(filePath) {
+      return String(filePath || "")
+        .split("/")
+        .map(part => encodeURIComponent(part))
+        .join("/");
     }
 
-    function fileUrl(p) {
-      const rawUrl = p.url || p.file || "";
-      if (/^https?:\/\//i.test(rawUrl)) return rawUrl;
-      const clean = String(rawUrl).replace(/^\.?\/*/, "");
-      const rel = clean.startsWith("検索結果/") ? clean : `検索結果/${clean}`;
-      return encodeURI(`./${rel}`);
-    }I(`./${rel}`);
-    }
-
-    async function fetchPoetText(p) {
-      if (textCache.has(p.file)) return textCache.get(p.file);
-      const res = await fetch(fileUrl(p.file));
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const text = await res.text();
-      textCache.set(p.file, text);
-      return text;
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function escapeRegExp(str) {
       return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     }
 
-    function renderHighlightedBody(text, keyword) {
-      const q = keyword.trim();
-      contentBody.textContent = "";
-      if (!q) {
-        contentBody.textContent = text;
-        return;
-      }
-      const re = new RegExp(`(${escapeRegExp(q)})`, "gi");
-      const parts = text.split(re);
-      const frag = document.createDocumentFragment();
-      for (const part of parts) {
-        if (!part) continue;
-        if (part.toLowerCase() === q.toLowerCase()) {
-          const mark = document.createElement("mark");
-          mark.textContent = part;
-          frag.appendChild(mark);
-        } else {
-          frag.appendChild(document.createTextNode(part));
-        }
-      }
-      contentBody.appendChild(frag);
+    function highlightText(rawText, keyword) {
+      const safe = escapeHtml(rawText);
+      if (!keyword) return safe;
+      const re = new RegExp(escapeRegExp(keyword), "gi");
+      return safe.replace(re, match => `<mark class="hl">${match}</mark>`);
     }
 
-    function renderList(entries, keyword = "") {
-      const q = keyword.trim();
-      const totalPoems = poets.reduce((sum, p) => sum + (Number.isFinite(p.count) ? p.count : 0), 0);
-
-      countLabel.textContent = q
-        ? `該当: ${entries.length} / ${poets.length}名 / 総歌数: ${totalPoems}首`
-        : `詠み人: ${poets.length}名 / 総歌数: ${totalPoems}首`;
-
-      poetListEl.innerHTML = "";
-      const frag = document.createDocumentFragment();
-
-      for (const entry of entries) {
-        const { poet: p, matchType } = entry;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "poet-item" + (currentPoet && currentPoet.file === p.file ? " active" : "");
-
-        const nameWrap = document.createElement("span");
-        nameWrap.className = "poet-name";
-        nameWrap.textContent = p.name;
-
-        if (matchType === "body") {
-          const badge = document.createElement("span");
-          badge.className = "poet-badge";
-          badge.textContent = "語句";
-          nameWrap.appendChild(badge);
-        }
-
-        const countSpan = document.createElement("span");
-        countSpan.className = "poet-count";
-        countSpan.textContent = p.count ? `${p.count}首` : "";
-
-        btn.append(nameWrap, countSpan);
-        btn.addEventListener("click", () => selectPoet(p, btn));
-        frag.appendChild(btn);
+    async function fetchTextSafe(filePath) {
+      const url = toFetchUrl(filePath);
+      const res = await fetch(url);
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}: ${filePath}`);
       }
-
-      poetListEl.appendChild(frag);
+      return await res.text();
     }
 
-    async function runKeywordFilter(keyword) {
-      const seq = ++searchSeq;
-      const q = keyword.trim();
-      const qLower = q.toLowerCase();
+    function splitSongBlocks(text) {
+      // 「歌番号」見出しがある形式と、--- 区切りの両方に配慮
+      if (/\n歌番号\s*[:：]/.test(text)) {
+        const blocks = text.split(/\n(?=歌番号\s*[:：])/);
+        return { header: blocks[0], songs: blocks.slice(1), sep: "\n" };
+      }
+      const parts = text.split(/\n-{3,}\n/);
+      if (parts.length > 1) {
+        return { header: "", songs: parts, sep: "\n---\n" };
+      }
+      return { header: "", songs: [], sep: "\n" };
+    }
 
-      if (!q) {
-        searchHint.textContent = "歌人名に加え、右ページの本文語句からも絞り込みます";
-        renderList(poets.map(poet => ({ poet, matchType: "all" })), "");
-        if (currentPoet) renderHighlightedBody(currentText, "");
+    function renderPoetContent() {
+      const keyword = qEl.value.trim();
+      if (!currentText) {
+        songHitInfoEl.style.display = "none";
         return;
       }
 
-      const nameMatched = [];
-      const candidates = [];
-      for (const poet of poets) {
-        if (String(poet.name).toLowerCase().includes(qLower)) {
-          nameMatched.push({ poet, matchType: "name" });
+      if (!keyword) {
+        songHitInfoEl.style.display = "none";
+        contentEl.textContent = currentText;
+        return;
+      }
+
+      const lowerKw = keyword.toLowerCase();
+      const { header, songs, sep } = splitSongBlocks(currentText);
+
+      if (songs.length === 0) {
+        songHitInfoEl.style.display = "none";
+        contentEl.innerHTML = highlightText(currentText, keyword);
+        return;
+      }
+
+      const matched = [];
+      const others = [];
+      for (const s of songs) {
+        if (s.toLowerCase().includes(lowerKw)) {
+          matched.push(s);
         } else {
-          candidates.push(poet);
+          others.push(s);
         }
       }
-    
-      renderList(nameMatched, q);
-      searchHint.textContent = `本文語句を検索中...（0 / ${candidates.length}名）`;
 
-      const combined = [...nameMatched];
-      const concurrency = 6;
+      if (matched.length > 0) {
+        songHitInfoEl.style.display = "block";
+        songHitInfoEl.textContent = `「${keyword}」を含む歌：${matched.length}件（先頭に表示・色付け中）`;
+        let html = header ? escapeHtml(header) : "";
+        html += `\n<div class="section-label">▼ 「${escapeHtml(keyword)}」を含む歌（${matched.length}件）</div>`;
+        for (const m of matched) {
+          html += `<div class="match-block">${highlightText(m, keyword)}</div>`;
+        }
+        if (others.length > 0) {
+          html += `<div class="section-label">▼ その他の歌（${others.length}件）</div>`;
+          html += escapeHtml(others.join(sep));
+        }
+        contentEl.innerHTML = html;
+      } else {
+        songHitInfoEl.style.display = "block";
+        songHitInfoEl.textContent = `この詠み人の歌に「${keyword}」は見つかりませんでした（詠み人名で一致）。`;
+        contentEl.innerHTML = highlightText(currentText, keyword);
+      }
+    }
+
+    async function preloadAllTexts() {
+      let loaded = 0;
+      const total = poets.length;
+      const concurrency = 12; // ファイル数が多いので同時接続数を制限
+      statusEl.textContent = `本文検索を準備中... (0 / ${total})`;
+
       let index = 0;
-      let doneCount = 0;
-
       async function worker() {
-        while (index < candidates.length) {
-          if (seq !== searchSeq) return;
-          const poet = candidates[index++];
-          try {
-            const text = await fetchPoetText(poet);
-            if (seq !== searchSeq) return;
-            if (text.toLowerCase().includes(qLower)) {
-              combined.push({ poet, matchType: "body" });
+        while (index < poets.length) {
+          const p = poets[index++];
+          if (!p || !p.file) continue;
+          if (!textCache.has(p.file)) {
+            try {
+              const text = await fetchTextSafe(p.file);
+              textCache.set(p.file, text.toLowerCase());
+            } catch (err) {
+              textCache.set(p.file, "");
             }
-          } catch {
-            // 読み込み失敗ファイルはスキップ
           }
-          doneCount++;
-          if (seq === searchSeq && (doneCount % 15 === 0 || doneCount === candidates.length)) {
-            searchHint.textContent = `本文語句を検索中...（${doneCount} / ${candidates.length}名）`;
-            renderList(combined, q);
+          loaded += 1;
+          if (loaded % 20 === 0 || loaded === total) {
+            statusEl.textContent = `本文検索対応済み: ${loaded} / ${total} 名`;
+            if (qEl.value.trim()) {
+              render();
+            }
           }
         }
       }
 
-      await Promise.all(Array.from({ length: concurrency }, worker));
-      if (seq !== searchSeq) return;
-
-      renderList(combined, q);
-      searchHint.textContent = `「${q}」で ${combined.length}名ヒット（語句一致に「語句」表示）`;
-
-      if (currentPoet) {
-        renderHighlightedBody(currentText, q);
+      const workers = Array.from({ length: Math.min(concurrency, total) }, worker);
+      await Promise.all(workers);
+      statusEl.textContent = `詠み人名・本文の両方で検索できます（${total}名）`;
+      if (qEl.value.trim()) {
+        render();
       }
     }
 
-    async function selectPoet(p, btnEl) {
-      currentPoet = p;
-      document.querySelectorAll(".poet-item.active").forEach(el => el.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
+    function render() {
+      const keyword = qEl.value.trim().toLowerCase();
+      const filtered = poets.filter(p => {
+        if (!keyword) return true;
+        const nameMatch = (p.name || "").toLowerCase().includes(keyword);
+        const body = textCache.get(p.file) || "";
+        const bodyMatch = body.includes(keyword);
+        return nameMatch || bodyMatch;
+      });
 
-      selectedTitle.textContent = p.name;
-      contentBody.textContent = "読み込み中...";
-      statusLabel.textContent = "";
-      currentText = "";
+      if (keyword) {
+        hitSummaryEl.textContent = `ヒット：${filtered.length}名（全${poets.length}名中）`;
+      } else {
+        hitSummaryEl.textContent = `ヒット：${poets.length}名`;
+      }
+
+      listEl.innerHTML = "";
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "item";
+        empty.textContent = "一致する詠み人・本文が見つかりませんでした。";
+        listEl.appendChild(empty);
+        return;
+      }
+
+      for (const p of filtered) {
+        const div = document.createElement("div");
+        div.className = "item" + (current && current.file === p.file ? " active" : "");
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = p.name;
+        const countSpan = document.createElement("span");
+        countSpan.className = "count";
+        countSpan.textContent = `${p.count}首`;
+        div.appendChild(nameSpan);
+        div.appendChild(countSpan);
+        div.onclick = () => openPoet(p);
+        listEl.appendChild(div);
+      }
+    }
+
+    async function openPoet(p) {
+      current = p;
+      titleEl.textContent = p.name;
+      contentEl.textContent = "読み込み中...";
+      render();
 
       try {
-        currentText = await fetchPoetText(p);
-        renderHighlightedBody(currentText, searchInput.value);
-        contentBody.scrollTop = 0;
+        const text = await fetchTextSafe(p.file);
+        currentText = text;
+        textCache.set(p.file, text.toLowerCase());
+        renderPoetContent();
       } catch (err) {
-        contentBody.textContent = `読み込みに失敗しました（${p.file}）: ${err.message}`;
+        currentText = "";
+        songHitInfoEl.style.display = "none";
+        contentEl.textContent = `テキストを読み込めませんでした（${p.file}）`;
       }
     }
 
@@ -536,53 +453,49 @@
       if (!currentText) return;
       try {
         await navigator.clipboard.writeText(currentText);
-        statusLabel.textContent = "コピーしました";
-      } catch {
-        statusLabel.textContent = "コピーに失敗しました";
+        copyBtn.textContent = "コピー済み";
+        setTimeout(() => { copyBtn.textContent = "コピー"; }, 1500);
+      } catch (err) {
+        alert("コピーに失敗しました。本文を選択して Ctrl+C でコピーしてください。");
       }
     });
 
-    downloadBtn.addEventListener("click", () => {
-      if (!currentPoet || !currentText) return;
+    saveBtn.addEventListener("click", () => {
+      if (!current || !currentText) return;
       const blob = new Blob([currentText], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = currentPoet.file.split("/").pop() || `${currentPoet.name}.txt`;
-      document.body.appendChild(a);
+      a.download = `${current.name}.txt`;
       a.click();
-      a.remove();
       URL.revokeObjectURL(url);
-      statusLabel.textContent = "保存しました";
     });
 
-    let debounceTimer = null;
-    searchInput.addEventListener("input", () => {
-      clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(() => runKeywordFilter(searchInput.value), 180);
+    qEl.addEventListener("input", () => {
+      render();
+      renderPoetContent();
     });
 
-    clearBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      runKeywordFilter("");
-      searchInput.focus();
-    });
-
-    (async () => {
+    async function init() {
       try {
-        const res = await fetch(INDEX_URL);
+        const res = await fetch("index.json");
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const raw = await res.json();
-        poets = normalizeData(raw);
-        renderList(poets.map(poet => ({ poet, matchType: "all" })), "");
+        const data = await res.json();
+        poets = Array.isArray(data.poets) ? data.poets : [];
+        const totalSongs = poets.reduce((sum, p) => sum + (Number(p.count) || 0), 0);
+        metaEl.textContent = `詠み人: ${poets.length}名 / 総歌数: ${totalSongs}首`;
+        render();
         if (poets.length > 0) {
-          const firstBtn = poetListEl.querySelector(".poet-item");
-          selectPoet(poets[0], firstBtn);
+          await openPoet(poets[0]);
+          preloadAllTexts();
         }
       } catch (err) {
-        countLabel.textContent = `読み込みに失敗しました: ${err.message}`;
+        metaEl.textContent = "index.json の読み込みに失敗しました。";
+        contentEl.textContent = String(err);
       }
-    })();
+    }
+
+    init();
   </script>
 </body>
 </html>
