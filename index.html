@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>与三郎工房 文学・生データアーカイブ</title>
+  <title>万葉集 詠み人別テキスト ダウンロード</title>
   <style>
     :root {
       --bg: #f6f4ef;
@@ -20,539 +20,509 @@
       font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
       background: var(--bg);
       color: var(--ink);
+      line-height: 1.6;
     }
-    .topbar {
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
+    .banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: #efeae0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+    .banner-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+    .banner-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .banner-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      text-decoration: none;
+      font-size: 0.92rem;
+      cursor: pointer;
+      background: #fff;
+      color: var(--accent);
+      font-family: inherit;
+    }
+    .btn.primary {
+      background: #3d352e;
+      border-color: #3d352e;
+      color: #fff;
+      font-weight: 700;
+    }
+    .btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 2rem;
+      line-height: 1.25;
+    }
+    .summary {
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 11px 14px;
+      font-size: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #e7e2d8;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #faf8f4;
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .col-rank { width: 90px; white-space: nowrap; }
+    .col-count { width: 140px; white-space: nowrap; }
+    .col-op { width: 160px; white-space: nowrap; }
+    .op-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.88rem;
+      border-radius: 6px;
+      border: 1px solid #3d352e;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+    }
+    .btn-preview {
+      background: #fff;
+      color: #222;
+    }
+    .btn-download {
+      background: #3d352e;
+      color: #fff;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(860px, 100%);
+      max-height: 85vh;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      flex-wrap: wrap;
-      padding: 12px 18px;
-      background: var(--panel);
+      padding: 12px 16px;
       border-bottom: 1px solid var(--line);
+      background: #faf8f4;
     }
-    .brand-title {
-      margin: 0;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-    .brand-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .links a {
-      display: inline-block;
-      margin-left: 8px;
-      padding: 6px 12px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-size: 0.85rem;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      background: #fff;
-    }
-    .links a.primary {
-      background: var(--accent);
-      color: #fff;
-    }
-    .layout {
-      display: grid;
-      grid-template-columns: 340px 1fr;
-      min-height: calc(100vh - 66px);
-    }
-    .sidebar {
-      border-right: 1px solid var(--line);
-      background: var(--panel);
-      display: flex;
-      flex-direction: column;
-    }
-    .source-box {
-      padding: 12px;
-      border-bottom: 1px solid var(--line);
-      background: #faf9f6;
-    }
-    .source-box label {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    select, input[type="search"] {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      font-size: 0.95rem;
-      background: #fff;
-    }
-    .sort-bar {
-      display: flex;
-      gap: 6px;
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--line);
-      background: #faf9f6;
-    }
-    .sort-btn {
-      flex: 1;
-      padding: 6px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--accent);
-      background: #fff;
-      color: var(--accent);
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    .sort-btn.active {
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-    }
-    .sort-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-    .stats {
-      padding: 8px 12px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      border-bottom: 1px solid var(--line);
-    }
-    .filter-box {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--line);
-    }
-    .item-list {
-      overflow-y: auto;
-      flex: 1;
-    }
-    .item-btn {
-      width: 100%;
-      text-align: left;
-      border: 0;
-      border-bottom: 1px solid #eee;
-      background: transparent;
-      padding: 10px 12px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .item-btn:hover { background: var(--soft); }
-    .item-btn.active {
-      background: var(--soft);
-      border-left: 4px solid var(--accent);
-      font-weight: 700;
-    }
-    .badge {
-      font-size: 0.75rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .main {
-      padding: 20px 24px;
-      overflow-y: auto;
-    }
-    .doc-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .doc-title {
-      margin: 0;
-      font-size: 1.4rem;
-    }
-    .actions button {
-      padding: 8px 14px;
-      border-radius: 6px;
-      border: 1px solid var(--accent);
-      background: #fff;
-      color: var(--accent);
-      cursor: pointer;
-      margin-left: 6px;
-    }
-    .actions button.primary {
-      background: var(--accent);
-      color: #fff;
-    }
-    .meta-box {
-      background: #faf9f6;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-      line-height: 1.6;
-    }
-    pre.body-text {
-      margin: 0;
-      padding: 18px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 8px;
+    .modal-title { font-weight: 700; }
+    .modal-body {
+      padding: 16px;
+      overflow: auto;
       white-space: pre-wrap;
       word-break: break-word;
-      font-size: 1rem;
-      line-height: 1.8;
+      margin: 0;
       font-family: inherit;
-    }
-    @media (max-width: 820px) {
-      .layout { grid-template-columns: 1fr; }
-      .sidebar { max-height: 45vh; }
+      font-size: 0.96rem;
+      line-height: 1.8;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div>
-      <h1 class="brand-title" id="archiveHeading">文学・生データアーカイブ</h1>
-      <div class="brand-sub">与三郎工房（nagayakobo）— 大阪・住吉区の木造長屋から残す、整える前の言葉と作品</div>
+  <div class="container">
+    <div class="banner">
+      <div>
+        <div class="banner-title">大阪の長屋工房・与三郎（住吉区）</div>
+        <div class="banner-sub">文学アーカイブ・Mixed-Media絵画・手仕事・歌と語りのマガジンはこちら</div>
+      </div>
+      <div class="banner-actions">
+        <a class="btn primary" href="https://note.com/rapid_flax1230/m/me224d768ccb4" target="_blank" rel="noopener">noteマガジンを見る</a>
+        <a class="btn" href="https://nagayakobo.stores.jp/" target="_blank" rel="noopener">STORESショップ</a>
+      </div>
     </div>
-    <div class="links">
-      <a class="primary" href="https://note.com/rapid_flax1230/m/me224d768ccb4" target="_blank" rel="noopener">noteマガジン</a>
-      <a href="https://nagayakobo.stores.jp/" target="_blank" rel="noopener">STORES</a>
+
+    <h1>万葉集 詠み人別テキスト ダウンロード</h1>
+    <div class="summary" id="summaryText">読み込み中…</div>
+
+    <div class="toolbar">
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        placeholder="詠み人名・歌番号・本文で絞り込み（例：人麻呂、家持、0825）"
+      />
+      <button id="sortPoetBtn" class="btn active" type="button">詠み人順</button>
+      <button id="sortNumBtn" class="btn" type="button">歌番号順</button>
     </div>
-  </header>
 
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="source-box">
-        <label for="sourceSelect">分野・作品を選ぶ</label>
-        <select id="sourceSelect"></select>
-      </div>
-      <div class="sort-bar">
-        <button id="sortPoetBtn" class="sort-btn active" type="button">詠み人順</button>
-        <button id="sortNumBtn" class="sort-btn" type="button" disabled>歌番号順</button>
-      </div>
-      <div class="stats" id="statsBar">読み込み待ち…</div>
-      <div class="filter-box">
-        <input id="searchInput" type="search" placeholder="名前・メモ・ゆらぎで絞り込み" />
-      </div>
-      <div class="item-list" id="itemList"></div>
-    </aside>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-rank" id="colRank">順位</th>
+          <th id="colName">詠み人</th>
+          <th class="col-count" id="colCount">首数</th>
+          <th class="col-op">操作</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <tr><td colspan="4">読み込み中…</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-    <main class="main">
-      <div class="doc-header">
-        <h2 class="doc-title" id="docTitle">項目を選んでください</h2>
-        <div class="actions">
-          <button id="copyBtn" type="button">コピー</button>
-          <button class="primary" id="saveBtn" type="button">テキスト保存 (.txt)</button>
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">プレビュー</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" id="modalDownloadBtn" type="button">ダウンロード</button>
+          <button class="btn" id="modalCloseBtn" type="button">閉じる</button>
         </div>
       </div>
-      <div class="meta-box" id="metaBox">曖昧な情報や未確定メモも、そのままここに残ります。</div>
-      <pre class="body-text" id="bodyText">左の一覧から項目を選ぶと、ここに本文が表示されます。</pre>
-    </main>
+      <pre class="modal-body" id="modalBody"></pre>
+    </div>
   </div>
 
   <script>
     const state = {
-      sources: [],
-      currentSource: null,
-      items: [],
+      sortMode: "poet", // "poet" | "number"
+      poets: [],
+      songs: [],
+      songsLoaded: false,
       filtered: [],
-      activeItem: null,
-      currentText: "",
-      sortMode: "poet",
-      numberCache: new Map(),
-      sourceMeta: {}
+      modalText: "",
+      modalFilename: "manyoshu.txt"
     };
 
     const el = {
-      sourceSelect: document.getElementById("sourceSelect"),
+      summaryText: document.getElementById("summaryText"),
+      searchInput: document.getElementById("searchInput"),
       sortPoetBtn: document.getElementById("sortPoetBtn"),
       sortNumBtn: document.getElementById("sortNumBtn"),
-      statsBar: document.getElementById("statsBar"),
-      searchInput: document.getElementById("searchInput"),
-      itemList: document.getElementById("itemList"),
-      docTitle: document.getElementById("docTitle"),
-      metaBox: document.getElementById("metaBox"),
-      bodyText: document.getElementById("bodyText"),
-      copyBtn: document.getElementById("copyBtn"),
-      saveBtn: document.getElementById("saveBtn")
+      colRank: document.getElementById("colRank"),
+      colName: document.getElementById("colName"),
+      colCount: document.getElementById("colCount"),
+      tableBody: document.getElementById("tableBody"),
+      modalBackdrop: document.getElementById("modalBackdrop"),
+      modalTitle: document.getElementById("modalTitle"),
+      modalBody: document.getElementById("modalBody"),
+      modalDownloadBtn: document.getElementById("modalDownloadBtn"),
+      modalCloseBtn: document.getElementById("modalCloseBtn")
     };
 
-    function pickName(item) {
-      return item.poet || item.name || item.title || item.file || "（名称未設定・生データ）";
-    }
-
-    function pickFilePath(source, item) {
-      const raw = item.file || item.url || "";
-      if (!raw) return "";
-      if (raw.startsWith("http://") || raw.startsWith("https://")) return raw;
-      const cleanDir = source.dir.replace(/\/+$/, "");
-      const cleanRaw = raw.replace(/^\.\//, "");
-      if (cleanRaw.startsWith(cleanDir.replace(/^\.\//, "") + "/")) {
-        return "./" + cleanRaw;
-      }
-      return `${cleanDir}/${cleanRaw}`;
-    }
-
-    function isSongNumberSupported(source) {
-      return Boolean(source && (source.id === "manyoshu" || /万葉/.test(source.label || "")));
-    }
-
-    function updateSortButtons() {
-      const supported = isSongNumberSupported(state.currentSource);
-      el.sortPoetBtn.disabled = false;
-      el.sortNumBtn.disabled = !supported;
-      el.sortPoetBtn.classList.toggle("active", state.sortMode === "poet");
-      el.sortNumBtn.classList.toggle("active", state.sortMode === "number");
-    }
-
-    function updatePoetStats(source, data, rawItems) {
-      const unit = (data && data.unit) || source.unit || "件";
-      const totalCount = (data && (data.total_songs ?? data.total_items)) ?? rawItems.length;
-      el.statsBar.textContent = `${source.label}：${rawItems.length}件 / 合計 ${totalCount}${unit}`;
-    }
-
-    async function loadSources() {
-      const res = await fetch("./sources.json", { cache: "no-store" });
-      state.sources = await res.json();
-      el.sourceSelect.innerHTML = state.sources.map((s, idx) =>
-        `<option value="${idx}">${s.category ? s.category + " / " : ""}${s.label}</option>`
-      ).join("");
-      if (state.sources.length > 0) {
-        await switchSource(0);
-      }
-    }
-
-    async function switchSource(index) {
-      const source = state.sources[index];
-      state.currentSource = source;
-      state.sortMode = "poet";
-      updateSortButtons();
-      el.searchInput.value = "";
-      el.statsBar.textContent = "読み込み中…";
-
-      try {
-        const indexUrl = `${source.dir.replace(/\/+$/, "")}/${source.index || "index.json"}`;
-        const res = await fetch(indexUrl, { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const rawItems = Array.isArray(data) ? data : (data.items || data.poets || []);
-        state.sourceMeta[source.id] = data;
-        state.items = rawItems;
-        state.filtered = rawItems;
-        updatePoetStats(source, data, rawItems);
-        renderList();
-        if (state.filtered.length > 0) {
-          await selectItem(state.filtered[0]);
-        } else {
-          showEmpty(source, data);
-        }
-      } catch (err) {
-        state.items = [];
-        state.filtered = [];
-        el.statsBar.textContent = `${source.label}：目録未作成（準備中）`;
-        renderList();
-        el.docTitle.textContent = `${source.label}（準備中・生データ待ち）`;
-        el.metaBox.textContent = `目録の読み込みに失敗しました（${err.message}）。フォルダに index.json を置くだけで表示されます。`;
-        el.bodyText.textContent = "まだテキストが紐づいていません。生データやメモを溜めながら、あとから index.json を足せます。";
-      }
-    }
-
-    function showEmpty(source, data) {
-      el.docTitle.textContent = source.label;
-      el.metaBox.textContent = (data && data.note) || "項目はまだありません。";
-      el.bodyText.textContent = "";
-    }
-
-    function renderList() {
-      if (state.filtered.length === 0) {
-        el.itemList.innerHTML = `<div style="padding:14px;color:#666;font-size:0.9rem;">該当する項目がありません。</div>`;
-        return;
-      }
-      el.itemList.innerHTML = "";
-      state.filtered.forEach((item) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "item-btn" + (item === state.activeItem ? " active" : "");
-        const countText = item.countLabel
-          ? item.countLabel
-          : (typeof item.count === "number")
-            ? `${item.count}${state.currentSource.unit || ""}`
-            : (item.status || "控え");
-        btn.innerHTML = `<span>${escapeHtml(pickName(item))}</span><span class="badge">${escapeHtml(String(countText))}</span>`;
-        btn.addEventListener("click", () => selectItem(item));
-        el.itemList.appendChild(btn);
-      });
-    }
-
-    async function selectItem(item) {
-      state.activeItem = item;
-      renderList();
-
-      const title = pickName(item);
-      el.docTitle.textContent = title;
-
-      const metaParts = [];
-      if (item.speaker) metaParts.push(`語り手・作者控え：${item.speaker}`);
-      if (item.date_note) metaParts.push(`時期・記録：${item.date_note}`);
-      if (item.status) metaParts.push(`状態：${item.status}`);
-      if (item.memo) metaParts.push(`メモ：${item.memo}`);
-      if (item.file) metaParts.push(`ファイル：${item.file}`);
-      el.metaBox.textContent = metaParts.length ? metaParts.join(" ／ ") : "補足メモなし（原文そのまま）";
-
-      if (typeof item.text === "string" && !item.file) {
-        state.currentText = item.text;
-        el.bodyText.textContent = item.text || "本文なし";
-        return;
-      }
-
-      const path = pickFilePath(state.currentSource, item);
-      if (!path) {
-        state.currentText = item.text || item.memo || "";
-        el.bodyText.textContent = state.currentText || "本文ファイルは未指定です（メタ情報のみ保持中）。";
-        return;
-      }
-
-      el.bodyText.textContent = "読み込み中…";
-      try {
-        const res = await fetch(encodeURI(path), { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const text = await res.text();
-        state.currentText = text;
-        el.bodyText.textContent = text;
-      } catch (err) {
-        state.currentText = "";
-        el.bodyText.textContent =
-          `本文ファイルはまだ開けません（${path} / ${err.message}）。\n` +
-          `※ データを捨てずに残すため、一覧とメモは保持しています。`;
-      }
-    }
-
-    function buildSongNumberList(itemsWithText) {
-      const entries = [];
-      for (const { item, text } of itemsWithText) {
-        const poet = item.poet || item.name || item.title || "作者未詳";
-        const blocks = text.split(/\n-{3,}\n|\n(?=##\s*\d{1,4})/);
-
-        for (const rawBlock of blocks) {
-          const block = rawBlock.trim();
-          if (!block) continue;
-
-          const m =
-            block.match(/(?:歌番号|番号)[：:\s]*0*(\d{1,4})/) ||
-            block.match(/^##\s*0*(\d{1,4})/m) ||
-            block.match(/第\s*0*(\d{1,4})\s*首/);
-
-          const num = m ? Number(m[1]) : Number.MAX_SAFE_INTEGER;
-          const firstLine = block.split("\n")[0].replace(/^#+\s*/, "").trim();
-
-          entries.push({
-            num,
-            name: num < Number.MAX_SAFE_INTEGER
-              ? `${String(num).padStart(4, "0")}番 — ${firstLine || poet}`
-              : `（番号不明）${firstLine || poet}`,
-            countLabel: poet,
-            status: "number",
-            memo: `詠み人：${poet}${item.file ? ` ／ 出典：${item.file}` : ""}`,
-            text: block
-          });
-        }
-      }
-
-      entries.sort((a, b) => (a.num - b.num) || a.name.localeCompare(b.name, "ja"));
-      return entries;
-    }
-
-    async function buildSongNumberListFromSource(source, items) {
-      const loaded = await Promise.all(
-        items.map(async (item) => {
-          const path = pickFilePath(source, item);
-          if (!path) return { item, text: item.text || "" };
-          try {
-            const res = await fetch(encodeURI(path), { cache: "no-store" });
-            if (!res.ok) return { item, text: "" };
-            return { item, text: await res.text() };
-          } catch {
-            return { item, text: "" };
-          }
-        })
-      );
-      return buildSongNumberList(loaded);
-    }
-
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, (m) => ({
+      return String(str).replace(/[&<>"']/g, (m) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
     }
 
-    el.sourceSelect.addEventListener("change", (e) => switchSource(Number(e.target.value)));
+    function resolveFileUrl(file) {
+      const clean = String(file || "").replace(/^\.?\//, "");
+      if (!clean) return "";
+      if (clean.startsWith("検索結果/")) return "./" + encodeURI(clean);
+      return "./検索結果/" + encodeURI(clean);
+    }
 
-    el.sortPoetBtn.addEventListener("click", async () => {
-      if (!state.currentSource) return;
+    async function loadIndex() {
+      const res = await fetch("./検索結果/index.json", { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const raw = Array.isArray(data) ? data : (data.poets || data.items || []);
+
+      state.poets = raw.map((p, idx) => ({
+        rank: p.rank ?? (idx + 1),
+        poet: p.poet || p.name || "作者未詳",
+        count: p.count ?? 0,
+        file: p.file || `${p.poet || p.name}.txt`
+      }));
+
+      state.filtered = state.poets;
+      updateHeaders();
+      renderTable();
+    }
+
+    function extractSongsFromText(text, fallbackPoet, file) {
+      const results = [];
+      if (!text) return results;
+
+      const filePoetMatch = text.match(/万葉集\s*詠み人別歌集[：:]\s*(.+)/);
+      const defaultPoet = filePoetMatch ? filePoetMatch[1].trim() : fallbackPoet;
+
+      const blocks = text.split(/\r?\n={10,}\r?\n|\r?\n-{3,}\r?\n|\r?\n(?=##\s*\d{1,4})/);
+      for (const rawBlock of blocks) {
+        const block = rawBlock.trim();
+        if (!block) continue;
+        if (/^万葉集\s*詠み人別歌集[：:]/.test(block) && !/【歌番号】/.test(block)) continue;
+        if (/^収録首数[：:]/.test(block)) continue;
+
+        const m =
+          block.match(/【歌番号】\s*0*(\d{1,4})/) ||
+          block.match(/(?:歌番号|番号)[：:\s]*0*(\d{1,4})/) ||
+          block.match(/^##\s*0*(\d{1,4})/m) ||
+          block.match(/第\s*0*(\d{1,4})\s*首/);
+
+        if (!m) continue;
+        const num = Number(m[1]);
+        const poetMatch = block.match(/【詠み人】\s*(.+)/);
+        const poet = poetMatch ? poetMatch[1].trim() : defaultPoet;
+        const yomiMatch = block.match(/【読\s*み】\s*\r?\n([^\r\n]+)/);
+        const summary = yomiMatch ? yomiMatch[1].trim().slice(0, 36) : block.split(/\r?\n/)[0].trim().slice(0, 36);
+
+        results.push({
+          num,
+          numLabel: `${String(num).padStart(4, "0")}番`,
+          title: summary || `${num}番の歌`,
+          poet,
+          file,
+          text: block
+        });
+      }
+      return results;
+    }
+
+    async function ensureSongsLoaded() {
+      if (state.songsLoaded) return;
+      el.summaryText.textContent = "各詠み人テキストから歌番号を収集中…";
+
+      const all = [];
+      const batchSize = 20;
+      for (let i = 0; i < state.poets.length; i += batchSize) {
+        const chunk = state.poets.slice(i, i + batchSize);
+        const loaded = await Promise.all(chunk.map(async (p) => {
+          const url = resolveFileUrl(p.file);
+          if (!url) return [];
+          try {
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) return [];
+            const txt = await res.text();
+            return extractSongsFromText(txt, p.poet, p.file);
+          } catch {
+            return [];
+          }
+        }));
+        for (const list of loaded) all.push(...list);
+      }
+
+      all.sort((a, b) => (a.num - b.num) || a.poet.localeCompare(b.poet, "ja"));
+      state.songs = all;
+      state.songsLoaded = true;
+    }
+
+    function updateHeaders() {
+      el.sortPoetBtn.classList.toggle("active", state.sortMode === "poet");
+      el.sortNumBtn.classList.toggle("active", state.sortMode === "number");
+
+      if (state.sortMode === "poet") {
+        el.colRank.textContent = "順位";
+        el.colName.textContent = "詠み人";
+        el.colCount.textContent = "首数";
+        el.summaryText.textContent = `収録詠み人：${state.poets.length}名（表示中：${state.filtered.length}名）`;
+      } else {
+        el.colRank.textContent = "歌番号";
+        el.colName.textContent = "歌・読み出し";
+        el.colCount.textContent = "詠み人";
+        el.summaryText.textContent = `抽出歌数：${state.songs.length}首（表示中：${state.filtered.length}首）`;
+      }
+    }
+
+    function applyFilter() {
+      const q = el.searchInput.value.trim().toLowerCase();
+      const base = state.sortMode === "poet" ? state.poets : state.songs;
+
+      if (!q) {
+        state.filtered = base;
+      } else if (state.sortMode === "poet") {
+        state.filtered = base.filter((p) => String(p.poet).toLowerCase().includes(q));
+      } else {
+        state.filtered = base.filter((s) =>
+          `${s.numLabel} ${s.title} ${s.poet} ${s.text}`.toLowerCase().includes(q)
+        );
+      }
+      updateHeaders();
+      renderTable();
+    }
+
+    function renderTable() {
+      if (state.filtered.length === 0) {
+        el.tableBody.innerHTML = `<tr><td colspan="4">該当するデータがありません。</td></tr>`;
+        return;
+      }
+
+      if (state.sortMode === "poet") {
+        el.tableBody.innerHTML = state.filtered.map((p) => `
+          <tr>
+            <td class="col-rank">${escapeHtml(p.rank)}位</td>
+            <td>${escapeHtml(p.poet)}</td>
+            <td class="col-count">${escapeHtml(p.count)}首</td>
+            <td class="col-op">
+              <div class="op-stack">
+                <button class="btn-sm btn-preview" type="button" data-action="preview-poet" data-file="${escapeHtml(p.file)}" data-name="${escapeHtml(p.poet)}">プレビュー</button>
+                <button class="btn-sm btn-download" type="button" data-action="dl-poet" data-file="${escapeHtml(p.file)}" data-name="${escapeHtml(p.poet)}">ダウンロード</button>
+              </div>
+            </td>
+          </tr>
+        `).join("");
+      } else {
+        el.tableBody.innerHTML = state.filtered.map((s, idx) => `
+          <tr>
+            <td class="col-rank">${escapeHtml(s.numLabel)}</td>
+            <td>${escapeHtml(s.title)}</td>
+            <td class="col-count">${escapeHtml(s.poet)}</td>
+            <td class="col-op">
+              <div class="op-stack">
+                <button class="btn-sm btn-preview" type="button" data-action="preview-song" data-idx="${idx}">プレビュー</button>
+                <button class="btn-sm btn-download" type="button" data-action="dl-song" data-idx="${idx}">ダウンロード</button>
+              </div>
+            </td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    async function fetchPoetText(file) {
+      const res = await fetch(resolveFileUrl(file), { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.text();
+    }
+
+    function downloadText(filename, text) {
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function openModal(title, filename, text) {
+      state.modalTitle = title;
+      state.modalFilename = filename;
+      state.modalText = text;
+      el.modalTitle.textContent = title;
+      el.modalBody.textContent = text;
+      el.modalBackdrop.classList.add("open");
+    }
+
+    el.sortPoetBtn.addEventListener("click", () => {
       state.sortMode = "poet";
-      updateSortButtons();
-      el.searchInput.value = "";
-      state.filtered = state.items;
-      updatePoetStats(state.currentSource, state.sourceMeta[state.currentSource.id], state.items);
-      renderList();
-      if (state.filtered.length > 0) await selectItem(state.filtered[0]);
+      applyFilter();
     });
 
     el.sortNumBtn.addEventListener("click", async () => {
-      if (!isSongNumberSupported(state.currentSource)) return;
       state.sortMode = "number";
-      updateSortButtons();
-      el.searchInput.value = "";
+      updateHeaders();
+      await ensureSongsLoaded();
+      applyFilter();
+    });
 
-      const key = state.currentSource.id;
-      if (!state.numberCache.has(key)) {
-        el.statsBar.textContent = "歌番号を抽出中…";
-        const list = await buildSongNumberListFromSource(state.currentSource, state.items);
-        state.numberCache.set(key, list);
+    el.searchInput.addEventListener("input", applyFilter);
+
+    el.tableBody.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+
+      if (action === "preview-poet" || action === "dl-poet") {
+        const file = btn.dataset.file;
+        const name = btn.dataset.name;
+        try {
+          const text = await fetchPoetText(file);
+          if (action === "preview-poet") {
+            openModal(`${name}（プレビュー）`, `${name}.txt`, text);
+          } else {
+            downloadText(`${name}.txt`, text);
+          }
+        } catch (err) {
+          alert(`読み込みに失敗しました：${err.message}`);
+        }
+      } else if (action === "preview-song" || action === "dl-song") {
+        const song = state.filtered[Number(btn.dataset.idx)];
+        if (!song) return;
+        const filename = `万葉集_${song.numLabel}_${song.poet}.txt`.replace(/[\\/:*?"<>|]/g, "_");
+        if (action === "preview-song") {
+          openModal(`${song.numLabel} ${song.poet}（プレビュー）`, filename, song.text);
+        } else {
+          downloadText(filename, song.text);
+        }
       }
-
-      state.filtered = state.numberCache.get(key);
-      el.statsBar.textContent = `${state.currentSource.label}（歌番号順）：${state.filtered.length}件`;
-      renderList();
-      if (state.filtered.length > 0) await selectItem(state.filtered[0]);
     });
 
-    el.searchInput.addEventListener("input", (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      const base = state.sortMode === "number"
-        ? (state.numberCache.get(state.currentSource?.id) || [])
-        : state.items;
-      if (!q) {
-        state.filtered = base;
-      } else {
-        state.filtered = base.filter((item) => {
-          const hay = [
-            pickName(item), item.speaker, item.memo, item.date_note, item.status, item.file, item.text
-          ].filter(Boolean).join(" ").toLowerCase();
-          return hay.includes(q);
-        });
-      }
-      renderList();
+    el.modalDownloadBtn.addEventListener("click", () => {
+      downloadText(state.modalFilename, state.modalText);
+    });
+    el.modalCloseBtn.addEventListener("click", () => {
+      el.modalBackdrop.classList.remove("open");
+    });
+    el.modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === el.modalBackdrop) el.modalBackdrop.classList.remove("open");
     });
 
-    el.copyBtn.addEventListener("click", async () => {
-      if (!state.currentText) return;
-      await navigator.clipboard.writeText(state.currentText);
-      el.copyBtn.textContent = "コピー済";
-      setTimeout(() => (el.copyBtn.textContent = "コピー"), 1200);
-    });
-
-    el.saveBtn.addEventListener("click", () => {
-      const name = (state.activeItem ? pickName(state.activeItem) : "archive").replace(/[\\/:*?"<>|]/g, "_");
-      const blob = new Blob([state.currentText || el.bodyText.textContent], { type: "text/plain;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `${name}.txt`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-    });
-
-    loadSources().catch((err) => {
-      el.statsBar.textContent = "sources.json の読み込みに失敗しました";
-      el.bodyText.textContent = err.message;
+    loadIndex().catch((err) => {
+      el.summaryText.textContent = `目録の読み込みに失敗しました（${err.message}）`;
+      el.tableBody.innerHTML = `<tr><td colspan="4">./検索結果/index.json を確認してください。</td></tr>`;
     });
   </script>
 </body>
