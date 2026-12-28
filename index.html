@@ -162,6 +162,7 @@
     .modal {
       width: min(860px, 100%);
       max-height: 85vh;
+      min-height: 0;
       background: #fff;
       border-radius: 10px;
       border: 1px solid var(--line);
@@ -177,17 +178,21 @@
       padding: 12px 16px;
       border-bottom: 1px solid var(--line);
       background: #faf8f4;
+      flex-shrink: 0;
     }
     .modal-title { font-weight: 700; }
     .modal-body {
-      padding: 16px;
-      overflow: auto;
+      padding: 18px 20px;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       white-space: pre-wrap;
       word-break: break-word;
       margin: 0;
       font-family: inherit;
-      font-size: 0.96rem;
-      line-height: 1.8;
+      font-size: 0.98rem;
+      line-height: 1.85;
     }
   </style>
 </head>
@@ -308,37 +313,47 @@
       const results = [];
       if (!text) return results;
 
-      const filePoetMatch = text.match(/万葉集\s*詠み人別歌集[：:]\s*(.+)/);
+      const normalized = text.replace(/\r\n/g, "\n");
+      const filePoetMatch = normalized.match(/万葉集\s*詠み人別歌集[：:]\s*(.+)/);
       const defaultPoet = filePoetMatch ? filePoetMatch[1].trim() : fallbackPoet;
 
-      const blocks = text.split(/\r?\n={10,}\r?\n|\r?\n-{3,}\r?\n|\r?\n(?=##\s*\d{1,4})/);
-      for (const rawBlock of blocks) {
-        const block = rawBlock.trim();
-        if (!block) continue;
-        if (/^万葉集\s*詠み人別歌集[：:]/.test(block) && !/【歌番号】/.test(block)) continue;
-        if (/^収録首数[：:]/.test(block)) continue;
+      const chunks = normalized.split(/={10,}/);
+      let pendingHeader = "";
 
-        const m =
-          block.match(/【歌番号】\s*0*(\d{1,4})/) ||
-          block.match(/(?:歌番号|番号)[：:\s]*0*(\d{1,4})/) ||
-          block.match(/^##\s*0*(\d{1,4})/m) ||
-          block.match(/第\s*0*(\d{1,4})\s*首/);
+      for (const rawChunk of chunks) {
+        const chunk = rawChunk.trim();
+        if (!chunk) continue;
 
-        if (!m) continue;
-        const num = Number(m[1]);
-        const poetMatch = block.match(/【詠み人】\s*(.+)/);
-        const poet = poetMatch ? poetMatch[1].trim() : defaultPoet;
-        const yomiMatch = block.match(/【読\s*み】\s*\r?\n([^\r\n]+)/);
-        const summary = yomiMatch ? yomiMatch[1].trim().slice(0, 36) : block.split(/\r?\n/)[0].trim().slice(0, 36);
+        if (/【歌番号】/.test(chunk) || /(?:歌番号|番号)[：:\s]*0*\d{1,4}/.test(chunk) || /^##\s*0*\d{1,4}/m.test(chunk)) {
+          const fullText = pendingHeader ? `${pendingHeader}\n\n${chunk}` : chunk;
+          pendingHeader = "";
 
-        results.push({
-          num,
-          numLabel: `${String(num).padStart(4, "0")}番`,
-          title: summary || `${num}番の歌`,
-          poet,
-          file,
-          text: block
-        });
+          const m =
+            fullText.match(/【歌番号】\s*0*(\d{1,4})/) ||
+            fullText.match(/(?:歌番号|番号)[：:\s]*0*(\d{1,4})/) ||
+            fullText.match(/^##\s*0*(\d{1,4})/m) ||
+            fullText.match(/第\s*0*(\d{1,4})\s*首/);
+          if (!m) continue;
+
+          const num = Number(m[1]);
+          const poetMatch = fullText.match(/【詠み人】\s*(.+)/);
+          const poet = poetMatch ? poetMatch[1].trim() : defaultPoet;
+          const yomiMatch = fullText.match(/【読\s*み】\s*\n+([^\n]+)/);
+          const summary = yomiMatch
+            ? yomiMatch[1].trim().slice(0, 36)
+            : fullText.split("\n")[0].trim().slice(0, 36);
+
+          results.push({
+            num,
+            numLabel: `${String(num).padStart(4, "0")}番`,
+            title: summary || `${num}番の歌`,
+            poet,
+            file,
+            text: fullText
+          });
+        } else if (/万葉集\s*詠み人別歌集[：:]/.test(chunk)) {
+          pendingHeader = chunk;
+        }
       }
       return results;
     }
@@ -463,6 +478,7 @@
       state.modalText = text;
       el.modalTitle.textContent = title;
       el.modalBody.textContent = text;
+      el.modalBody.scrollTop = 0;
       el.modalBackdrop.classList.add("open");
     }
 
