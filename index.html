@@ -6,671 +6,1029 @@
   <title>万葉集 詠み人別テキスト ダウンロード</title>
   <style>
     :root {
-      --bg: #f6f4ef;
-      --panel: #ffffff;
-      --ink: #222222;
-      --muted: #666666;
-      --line: #d8d2c5;
-      --accent: #244738;
-      --soft: #eef3f0;
+      --bg: #f6f3ec;
+      --card: #fffdf8;
+      --panel: #ece6d8;
+      --ink: #22201d;
+      --muted: #666055;
+      --border: #d8d0c0;
+      --accent: #244b35;
+      --accent-ink: #ffffff;
+      --btn-dark: #38332c;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      padding: 24px 16px 64px;
       background: var(--bg);
       color: var(--ink);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
       line-height: 1.6;
     }
+
     .container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 20px 18px 48px;
     }
-    .banner {
+
+    .topbar {
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      background: #efeae0;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 14px 18px;
-      margin-bottom: 18px;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 24px;
     }
-    .banner-title {
+
+    .topbar-title {
       font-weight: 700;
-      font-size: 1rem;
-      margin-bottom: 2px;
+      font-size: 1.05rem;
     }
-    .banner-sub {
-      font-size: 0.9rem;
+
+    .topbar-sub {
       color: var(--muted);
+      font-size: 0.9rem;
     }
-    .banner-actions {
+
+    .topbar-links {
       display: flex;
-      gap: 10px;
       flex-wrap: wrap;
+      gap: 10px;
     }
-    .btn {
+
+    .link-btn {
       display: inline-block;
-      padding: 9px 16px;
-      border-radius: 6px;
-      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 8px;
       text-decoration: none;
+      font-weight: 700;
       font-size: 0.92rem;
-      cursor: pointer;
+      border: 1px solid var(--btn-dark);
+    }
+
+    .link-btn.dark {
+      background: var(--btn-dark);
+      color: #fff;
+    }
+
+    .link-btn.light {
       background: #fff;
-      color: var(--accent);
-      font-family: inherit;
+      color: var(--ink);
     }
-    .btn.primary {
-      background: #3d352e;
-      border-color: #3d352e;
-      color: #fff;
-      font-weight: 700;
-    }
-    .btn.accent {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 700;
-    }
-    .btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 700;
-    }
+
     h1 {
       margin: 0 0 6px;
       font-size: 2rem;
-      line-height: 1.25;
+      letter-spacing: 0.02em;
     }
-    .summary {
+
+    .status-line {
       color: var(--muted);
-      margin-bottom: 16px;
-      font-size: 0.95rem;
+      margin-bottom: 18px;
+      font-size: 0.98rem;
     }
-    /* 範囲指定パネル */
-    .range-box {
-      background: #efeae0;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 14px 18px;
+
+    .box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
       margin-bottom: 16px;
+    }
+
+    .range-row,
+    .filter-row {
       display: flex;
-      align-items: center;
-      gap: 12px;
       flex-wrap: wrap;
-    }
-    .range-title {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: #3d352e;
-    }
-    .range-inputs {
-      display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
     }
-    .range-num-input {
-      width: 80px;
-      padding: 8px 10px;
-      font-size: 0.95rem;
-      border: 1px solid var(--line);
-      border-radius: 6px;
+
+    input[type="number"],
+    input[type="text"] {
+      padding: 10px 12px;
+      border: 1px solid #b8b0a0;
+      border-radius: 8px;
       background: #fff;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    input[type="number"] {
+      width: 108px;
       text-align: center;
     }
-    .range-text {
-      font-size: 0.92rem;
-      color: var(--ink);
+
+    input[type="text"] {
+      flex: 1 1 320px;
+      min-width: 220px;
     }
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-    .search-input {
-      flex: 1;
-      min-width: 240px;
-      padding: 11px 14px;
-      font-size: 1rem;
-      border: 1px solid var(--line);
-      border-radius: 6px;
+
+    button {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid #8c8475;
       background: #fff;
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
     }
+
+    button:hover {
+      background: #f2eee6;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    button.primary:hover {
+      opacity: 0.92;
+    }
+
+    button.dark {
+      background: var(--btn-dark);
+      border-color: var(--btn-dark);
+      color: #fff;
+    }
+
+    button.ghost-clear {
+      background: #f9f7f2;
+      color: #4a453d;
+    }
+
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+      margin-top: 16px;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      overflow: hidden;
     }
-    th, td {
+
+    th,
+    td {
       padding: 14px 16px;
-      border-bottom: 1px solid #e7e2d8;
+      border-bottom: 1px solid #e7e1d5;
       text-align: left;
       vertical-align: middle;
     }
+
     th {
-      background: #faf8f4;
-      font-size: 0.92rem;
-      color: var(--muted);
+      background: #faf7f0;
       font-weight: 700;
+      color: #47423a;
     }
-    .col-rank { width: 90px; white-space: nowrap; }
-    .col-count { width: 140px; white-space: nowrap; }
-    .col-op { width: 160px; white-space: nowrap; }
-    .op-stack {
+
+    .actions {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
+      min-width: 132px;
     }
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.88rem;
-      border-radius: 6px;
-      border: 1px solid #3d352e;
-      cursor: pointer;
-      font-family: inherit;
-      text-align: center;
-    }
-    .btn-preview {
-      background: #fff;
-      color: #222;
-    }
-    .btn-download {
-      background: #3d352e;
-      color: #fff;
-    }
-    .modal-backdrop {
+
+    .preview-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(24, 21, 17, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
-      z-index: 999;
+      padding: 20px;
+      z-index: 1000;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: min(860px, 100%);
-      max-height: 85vh;
-      min-height: 0;
-      background: #fff;
-      border-radius: 10px;
-      border: 1px solid var(--line);
+
+    .preview-backdrop.open {
+      display: flex;
+    }
+
+    .preview-modal {
+      width: min(980px, 100%);
+      max-height: 88vh;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
-    .modal-head {
+
+    .preview-head {
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--line);
-      background: #faf8f4;
-      flex-shrink: 0;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
     }
-    .modal-title { font-weight: 700; }
-    .modal-body {
-      padding: 18px 20px;
-      flex: 1 1 auto;
-      min-height: 0;
+
+    .preview-title {
+      font-weight: 700;
+      font-size: 1.08rem;
+    }
+
+    .preview-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 20px;
+      background: #f5f1e8;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-toolbar button {
+      padding: 7px 13px;
+      font-size: 0.9rem;
+    }
+
+    .preview-toolbar button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .preview-body {
+      padding: 20px;
       overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+    }
+
+    pre {
+      margin: 0;
       white-space: pre-wrap;
       word-break: break-word;
-      margin: 0;
-      font-family: inherit;
-      font-size: 0.98rem;
-      line-height: 1.85;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 1.02rem;
+      line-height: 1.9;
+    }
+
+    .empty-msg {
+      padding: 20px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="banner">
+    <div class="topbar">
       <div>
-        <div class="banner-title">大阪の長屋工房・与三郎（住吉区）</div>
-        <div class="banner-sub">文学アーカイブ・Mixed-Media絵画・手仕事・歌と語りのマガジンはこちら</div>
+        <div class="topbar-title">大阪の長屋工房・与三郎（住吉区）</div>
+        <div class="topbar-sub">文学アーカイブ・Mixed-Media絵画・手仕事・歌と語りのマガジンはこちら</div>
       </div>
-      <div class="banner-actions">
-        <a class="btn primary" href="https://note.com/rapid_flax1230/m/me224d768ccb4" target="_blank" rel="noopener">noteマガジンを見る</a>
-        <a class="btn" href="https://nagayakobo.stores.jp/" target="_blank" rel="noopener">STORESショップ</a>
+      <div class="topbar-links">
+        <a class="link-btn dark" href="https://note.com/" target="_blank" rel="noopener">noteマガジンを見る</a>
+        <a class="link-btn light" href="https://nagayakobo.stores.jp/" target="_blank" rel="noopener">STORESショップ</a>
       </div>
     </div>
 
     <h1>万葉集 詠み人別テキスト ダウンロード</h1>
-    <div class="summary" id="summaryText">読み込み中…</div>
+    <div id="statusLine" class="status-line">データを読み込んでいます…</div>
 
-    <!-- 歌番号範囲指定エリア -->
-    <div class="range-box">
-      <span class="range-title">歌番号で範囲指定：</span>
-      <div class="range-inputs">
-        <input type="number" id="rangeStart" class="range-num-input" placeholder="開始" min="1" value="1">
-        <span class="range-text">番 から</span>
-        <input type="number" id="rangeEnd" class="range-num-input" placeholder="終了" min="1" value="50">
-        <span class="range-text">番 まで</span>
+    <div class="box">
+      <div class="range-row">
+        <label for="rangeStart">歌番号で範囲指定：</label>
+        <input id="rangeStart" type="number" min="1" max="9999" value="1" />
+        <span>番 から</span>
+        <input id="rangeEnd" type="number" min="1" max="9999" value="9999" />
+        <span>番 まで</span>
+        <button id="rangePreviewBtn" type="button" class="primary">範囲でプレビュー</button>
+        <button id="rangeDownloadBtn" type="button">範囲でダウンロード</button>
+        <button id="resetRangeBtn" type="button" class="ghost-clear">範囲リセット</button>
       </div>
-      <button id="rangePreviewBtn" class="btn accent" type="button">範囲でプレビュー</button>
-      <button id="rangeDownloadBtn" class="btn" type="button">範囲でダウンロード</button>
     </div>
 
-    <div class="toolbar">
-      <input
-        id="searchInput"
-        class="search-input"
-        type="search"
-        placeholder="詠み人名・歌番号・本文で絞り込み（例：人麻呂、家持、0825）"
-      />
-      <button id="sortPoetBtn" class="btn active" type="button">詠み人順</button>
-      <button id="sortNumBtn" class="btn" type="button">歌番号順</button>
+    <div class="box">
+      <div class="filter-row">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="詠み人名・歌番号・本文で絞り込み（例：人麻呂、家持、0825）"
+        />
+        <button id="clearSearchBtn" type="button" class="ghost-clear">検索クリア</button>
+        <button id="clearAllBtn" type="button" class="ghost-clear">すべてクリア</button>
+        <button id="sortPoetBtn" type="button" class="dark">詠み人順</button>
+        <button id="sortNumberBtn" type="button">歌番号順</button>
+      </div>
     </div>
 
-    <table>
-      <thead>
-        <tr>
-          <th class="col-rank" id="colRank">順位</th>
-          <th id="colName">詠み人</th>
-          <th class="col-count" id="colCount">首数</th>
-          <th class="col-op">操作</th>
-        </tr>
-      </thead>
-      <tbody id="tableBody">
-        <tr><td colspan="4">読み込み中…</td></tr>
-      </tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 110px;">順位 / 始番</th>
+            <th>詠み人</th>
+            <th style="width: 120px;">首数</th>
+            <th style="width: 170px;">操作</th>
+          </tr>
+        </thead>
+        <tbody id="poetTableBody">
+          <tr>
+            <td colspan="4" class="empty-msg">該当するデータがありません。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-head">
-        <div class="modal-title" id="modalTitle">プレビュー</div>
-        <div style="display:flex;gap:8px;">
-          <button class="btn" id="modalDownloadBtn" type="button">ダウンロード</button>
-          <button class="btn" id="modalCloseBtn" type="button">閉じる</button>
+  <div id="previewBackdrop" class="preview-backdrop" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="preview-modal">
+      <div class="preview-head">
+        <div id="previewTitle" class="preview-title">プレビュー</div>
+        <div style="display: flex; gap: 8px;">
+          <button id="downloadPreviewBtn" type="button">この内容で保存</button>
+          <button id="closePreviewBtn" type="button" class="dark">閉じる</button>
         </div>
       </div>
-      <pre class="modal-body" id="modalBody"></pre>
+      <div class="preview-toolbar" id="previewToolbar">
+        <button type="button" data-mode="full" class="active">全文</button>
+        <button type="button" data-mode="original">原文集約</button>
+        <button type="button" data-mode="reading">読み集約</button>
+        <button type="button" data-mode="hiragana">読みひらがな集約</button>
+        <button type="button" data-mode="translation">意訳集約</button>
+      </div>
+      <div class="preview-body">
+        <pre id="previewContent"></pre>
+      </div>
     </div>
   </div>
 
   <script>
+    const DEFAULT_RANGE_START = 1;
+    const DEFAULT_RANGE_END = 9999;
+    const EQ_LINE = "============================================";
+    const DASH_LINE = "--------------------------------------------";
+
+    const INDEX_CANDIDATES = [
+      "./検索結果/index.json",
+      "./index.json"
+    ];
+
+    const FIELD_ALIASES = {
+      original: ["原文", "本文", "題詞", "詞書", "歌"],
+      reading: ["読み", "読", "訓み", "よみ", "訓読"],
+      hiragana: ["読みひらがな", "ひらがな", "平仮名", "かな", "ふりがな", "読みかな"],
+      translation: ["意訳", "現代語訳", "口語訳", "訳", "通釈", "大意"]
+    };
+
     const state = {
-      sortMode: "poet", // "poet" | "number"
       poets: [],
-      songs: [],
-      songsLoaded: false,
-      filtered: [],
-      modalText: "",
-      modalFilename: "manyoshu.txt"
+      sortMode: "poet",
+      query: "",
+      rawPreviewText: "",
+      currentPreviewText: "",
+      basePreviewTitle: "",
+      basePreviewFilename: "manyoshu_preview.txt",
+      previewMode: "full",
+      textCache: new Map(),
+      numbersScanned: false
     };
 
     const el = {
-      summaryText: document.getElementById("summaryText"),
-      searchInput: document.getElementById("searchInput"),
-      sortPoetBtn: document.getElementById("sortPoetBtn"),
-      sortNumBtn: document.getElementById("sortNumBtn"),
-      colRank: document.getElementById("colRank"),
-      colName: document.getElementById("colName"),
-      colCount: document.getElementById("colCount"),
-      tableBody: document.getElementById("tableBody"),
-      modalBackdrop: document.getElementById("modalBackdrop"),
-      modalTitle: document.getElementById("modalTitle"),
-      modalBody: document.getElementById("modalBody"),
-      modalDownloadBtn: document.getElementById("modalDownloadBtn"),
-      modalCloseBtn: document.getElementById("modalCloseBtn"),
+      statusLine: document.getElementById("statusLine"),
       rangeStart: document.getElementById("rangeStart"),
       rangeEnd: document.getElementById("rangeEnd"),
       rangePreviewBtn: document.getElementById("rangePreviewBtn"),
-      rangeDownloadBtn: document.getElementById("rangeDownloadBtn")
+      rangeDownloadBtn: document.getElementById("rangeDownloadBtn"),
+      resetRangeBtn: document.getElementById("resetRangeBtn"),
+      searchInput: document.getElementById("searchInput"),
+      clearSearchBtn: document.getElementById("clearSearchBtn"),
+      clearAllBtn: document.getElementById("clearAllBtn"),
+      sortPoetBtn: document.getElementById("sortPoetBtn"),
+      sortNumberBtn: document.getElementById("sortNumberBtn"),
+      tableBody: document.getElementById("poetTableBody"),
+      previewBackdrop: document.getElementById("previewBackdrop"),
+      previewTitle: document.getElementById("previewTitle"),
+      previewToolbar: document.getElementById("previewToolbar"),
+      previewContent: document.getElementById("previewContent"),
+      downloadPreviewBtn: document.getElementById("downloadPreviewBtn"),
+      closePreviewBtn: document.getElementById("closePreviewBtn")
     };
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    function resolveFileUrl(file) {
-      const clean = String(file || "").replace(/^\.?\//, "");
-      if (!clean) return "";
-      if (clean.startsWith("検索結果/")) return "./" + encodeURI(clean);
-      return "./検索結果/" + encodeURI(clean);
-    }
-
-    async function loadIndex() {
-      const res = await fetch("./検索結果/index.json", { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      const raw = Array.isArray(data) ? data : (data.poets || data.items || []);
-
-      state.poets = raw.map((p, idx) => ({
-        rank: p.rank ?? (idx + 1),
-        poet: p.poet || p.name || "作者未詳",
-        count: p.count ?? 0,
-        file: p.file || `${p.poet || p.name}.txt`
-      }));
-
-      state.filtered = state.poets;
-      updateHeaders();
-      renderTable();
-    }
-
-    function extractSongsFromText(text, fallbackPoet, file) {
-      const results = [];
-      if (!text) return results;
-
-      const normalized = text.replace(/\r\n/g, "\n");
-      const filePoetMatch = normalized.match(/万葉集\s*詠み人別歌集[：:]\s*(.+)/);
-      const defaultPoet = filePoetMatch ? filePoetMatch[1].trim() : fallbackPoet;
-
-      const chunks = normalized.split(/={10,}/);
-      let pendingHeader = "";
-
-      for (const rawChunk of chunks) {
-        const chunk = rawChunk.trim();
-        if (!chunk) continue;
-
-        if (/【歌番号】/.test(chunk) || /(?:歌番号|番号)[：:\s]*0*\d{1,4}/.test(chunk) || /^##\s*0*\d{1,4}/m.test(chunk)) {
-          const fullText = pendingHeader ? `${pendingHeader}\n\n${chunk}` : chunk;
-          pendingHeader = "";
-
-          const m =
-            fullText.match(/【歌番号】\s*0*(\d{1,4})/) ||
-            fullText.match(/(?:歌番号|番号)[：:\s]*0*(\d{1,4})/) ||
-            fullText.match(/^##\s*0*(\d{1,4})/m) ||
-            fullText.match(/第\s*0*(\d{1,4})\s*首/);
-          if (!m) continue;
-
-          const num = Number(m[1]);
-          const poetMatch = fullText.match(/【詠み人】\s*(.+)/);
-          const poet = poetMatch ? poetMatch[1].trim() : defaultPoet;
-          const yomiMatch = fullText.match(/【読\s*み】\s*\n+([^\n]+)/);
-          const summary = yomiMatch
-            ? yomiMatch[1].trim().slice(0, 36)
-            : fullText.split("\n")[0].trim().slice(0, 36);
-
-          results.push({
-            num,
-            numLabel: `${String(num).padStart(4, "0")}番`,
-            title: summary || `${num}番の歌`,
-            poet,
-            file,
-            text: fullText
-          });
-        } else if (/万葉集\s*詠み人別歌集[：:]/.test(chunk)) {
-          pendingHeader = chunk;
+    function parseNumberArray(raw) {
+      if (!Array.isArray(raw)) return [];
+      const nums = [];
+      for (const v of raw) {
+        if (typeof v === "number" && Number.isFinite(v)) {
+          nums.push(v);
+        } else if (typeof v === "string") {
+          const m = v.match(/\d+/);
+          if (m) nums.push(Number(m[0]));
+        } else if (v && typeof v === "object") {
+          const cand = v.number ?? v.no ?? v.id ?? v.song_number ?? v.歌番号;
+          if (cand !== undefined) {
+            const m = String(cand).match(/\d+/);
+            if (m) nums.push(Number(m[0]));
+          }
         }
       }
-      return results;
+      return Array.from(new Set(nums)).sort((a, b) => a - b);
     }
 
-    async function ensureSongsLoaded() {
-      if (state.songsLoaded) return;
-      el.summaryText.textContent = "各詠み人テキストから歌番号を収集中…";
+    function normalizePoetEntry(item, idx) {
+      const name = item.poet || item.name || item.author || item.詠み人 || `不明_${idx + 1}`;
+      const rawNums =
+        item.song_numbers ??
+        item.songNumbers ??
+        item.songs ??
+        item.numbers ??
+        item.歌番号 ??
+        [];
+      const songNumbers = parseNumberArray(rawNums);
 
-      const all = [];
-      const batchSize = 20;
-      for (let i = 0; i < state.poets.length; i += batchSize) {
-        const chunk = state.poets.slice(i, i + batchSize);
-        const loaded = await Promise.all(chunk.map(async (p) => {
-          const url = resolveFileUrl(p.file);
-          if (!url) return [];
-          try {
-            const res = await fetch(url, { cache: "no-store" });
-            if (!res.ok) return [];
-            const txt = await res.text();
-            return extractSongsFromText(txt, p.poet, p.file);
-          } catch {
-            return [];
+      const minSongRaw = Number(item.min_song ?? item.first_song ?? item.start_song ?? item.minSong ?? NaN);
+      const maxSongRaw = Number(item.max_song ?? item.last_song ?? item.end_song ?? item.maxSong ?? NaN);
+
+      const minSong = songNumbers.length
+        ? songNumbers[0]
+        : (Number.isFinite(minSongRaw) ? minSongRaw : 999999);
+      const maxSong = songNumbers.length
+        ? songNumbers[songNumbers.length - 1]
+        : (Number.isFinite(maxSongRaw) ? maxSongRaw : minSong);
+
+      const count = Number(
+        item.count ??
+        item.song_count ??
+        item.首数 ??
+        (songNumbers.length ? songNumbers.length : 0) ??
+        0
+      );
+      const file = item.file || item.filename || item.path || item.txt || "";
+
+      return {
+        rank: Number(item.rank ?? idx + 1),
+        name,
+        count,
+        songNumbers,
+        minSong,
+        maxSong,
+        file
+      };
+    }
+
+    async function loadIndexJson() {
+      for (const url of INDEX_CANDIDATES) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) continue;
+          const data = await res.json();
+          const list = Array.isArray(data)
+            ? data
+            : (Array.isArray(data.poets)
+              ? data.poets
+              : (Array.isArray(data.entries)
+                ? data.entries
+                : (Array.isArray(data.items) ? data.items : [])));
+          if (list.length > 0) {
+            return list.map(normalizePoetEntry);
           }
-        }));
-        for (const list of loaded) all.push(...list);
+        } catch (_) {
+          // 次の候補へ
+        }
       }
-
-      all.sort((a, b) => (a.num - b.num) || a.poet.localeCompare(b.poet, "ja"));
-      state.songs = all;
-      state.songsLoaded = true;
+      throw new Error("index.json を読み込めませんでした。");
     }
 
-    function updateHeaders() {
-      el.sortPoetBtn.classList.toggle("active", state.sortMode === "poet");
-      el.sortNumBtn.classList.toggle("active", state.sortMode === "number");
-
-      if (state.sortMode === "poet") {
-        el.colRank.textContent = "順位";
-        el.colName.textContent = "詠み人";
-        el.colCount.textContent = "首数";
-        el.summaryText.textContent = `収録詠み人：${state.poets.length}名（表示中：${state.filtered.length}名）`;
-      } else {
-        el.colRank.textContent = "歌番号";
-        el.colName.textContent = "歌・読み出し";
-        el.colCount.textContent = "詠み人";
-        el.summaryText.textContent = `抽出歌数：${state.songs.length}首（表示中：${state.filtered.length}首）`;
-      }
+    function resolvePoetFileUrl(file) {
+      if (!file) return "";
+      if (file.startsWith("./") || file.startsWith("/") || file.startsWith("http")) return file;
+      return `./検索結果/${file}`;
     }
 
-    function applyFilter() {
-      const q = el.searchInput.value.trim().toLowerCase();
-      const base = state.sortMode === "poet" ? state.poets : state.songs;
+    async function fetchPoetText(poet) {
+      const cacheKey = poet.name;
+      if (state.textCache.has(cacheKey)) {
+        return state.textCache.get(cacheKey);
+      }
 
-      if (!q) {
-        state.filtered = base;
-      } else if (state.sortMode === "poet") {
-        state.filtered = base.filter((p) => String(p.poet).toLowerCase().includes(q));
-      } else {
-        state.filtered = base.filter((s) =>
-          `${s.numLabel} ${s.title} ${s.poet} ${s.text}`.toLowerCase().includes(q)
+      const candidates = [
+        resolvePoetFileUrl(poet.file),
+        `./検索結果/${encodeURIComponent(poet.name)}.txt`,
+        `./${encodeURIComponent(poet.name)}.txt`
+      ].filter(Boolean);
+
+      for (const url of candidates) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (res.ok) {
+            const text = await res.text();
+            state.textCache.set(cacheKey, text);
+            return text;
+          }
+        } catch (_) {
+          // 次へ
+        }
+      }
+      return "";
+    }
+
+    function parsePoemBlocks(text, fallbackPoetName) {
+      if (!text) return [];
+      const normalized = text.replace(/\r\n/g, "\n");
+      const body = normalized.replace(
+        /^={10,}\n万葉集\s*詠み人別歌集[^\n]*\n収録首数[^\n]*\n={10,}\n*/m,
+        ""
+      );
+
+      const matches = Array.from(body.matchAll(/【歌番号】\s*0*([1-9]\d{0,3})番?/g));
+      if (matches.length > 0) {
+        const blocks = [];
+        for (let i = 0; i < matches.length; i++) {
+          const start = matches[i].index;
+          const end = i + 1 < matches.length ? matches[i + 1].index : body.length;
+          const num = Number(matches[i][1]);
+          const rawBlock = body.slice(start, end).trim();
+          const cleanBlock = rawBlock.replace(/\n={10,}\s*$/, "").trim();
+          blocks.push({ num, block: cleanBlock });
+        }
+        return blocks;
+      }
+
+      const numMatch = body.match(/0*([1-9]\d{0,3})\s*(?:番|首)/);
+      if (numMatch) {
+        return [{
+          num: Number(numMatch[1]),
+          block: `【歌番号】 ${numMatch[1].padStart(4, "0")}番\n【詠み人】 ${fallbackPoetName}\n${DASH_LINE}\n${body.trim()}`
+        }];
+      }
+      return [];
+    }
+
+    function formatPoetSection(poetName, blocks) {
+      const header = [
+        EQ_LINE,
+        `万葉集 詠み人別歌集：${poetName}`,
+        `収録首数：${blocks.length}首`,
+        EQ_LINE
+      ].join("\n");
+
+      const content = blocks.map((b) => b.block).join("\n\n");
+      return `${header}\n\n${content}`;
+    }
+
+    function normalizeLabel(raw) {
+      return String(raw || "")
+        .replace(/[【】［\]\[\]()（）:：\-—－＝=■◆★]/g, "")
+        .replace(/[\s\u3000]+/g, "")
+        .trim();
+    }
+
+    function extractFieldFlexible(block, mode) {
+      const aliases = FIELD_ALIASES[mode] || [];
+      const lines = String(block || "").replace(/\r\n/g, "\n").split("\n");
+
+      const isHeaderLine = (line) => {
+        const t = line.trim();
+        if (/^[-─=＝]{5,}$/.test(t)) return true;
+        if (/^【[^】]+】/.test(t)) return true;
+        if (/^［[^］]+］/.test(t)) return true;
+        if (/^(歌番号|詠み人|題詞|原文|読み|読みひらがな|意訳|現代語訳)\s*[:：]/.test(t)) return true;
+        return false;
+      };
+
+      const matchesAlias = (line) => {
+        const trimmed = line.trim();
+        const inlineMatch = trimmed.match(/^(?:【([^】]+)】|［([^］]+)］|([^:：\n]{1,14}))\s*[:：]?\s*(.*)$/);
+        if (!inlineMatch) return { matched: false, rest: "" };
+
+        const labelNorm = normalizeLabel(inlineMatch[1] || inlineMatch[2] || inlineMatch[3] || "");
+        const rest = (inlineMatch[4] || "").trim();
+
+        const hit = aliases.some((alias) => {
+          const a = normalizeLabel(alias);
+          if (mode === "reading" && (labelNorm.includes("ひらがな") || labelNorm.includes("かな"))) {
+            return false;
+          }
+          return labelNorm === a || labelNorm.startsWith(a) || labelNorm.includes(a);
+        });
+
+        return { matched: hit, rest };
+      };
+
+      for (let i = 0; i < lines.length; i++) {
+        const res = matchesAlias(lines[i]);
+        if (!res.matched) continue;
+
+        const collected = [];
+        if (res.rest) collected.push(res.rest);
+
+        for (let j = i + 1; j < lines.length; j++) {
+          if (isHeaderLine(lines[j])) break;
+          collected.push(lines[j]);
+        }
+        return collected.join("\n").trim();
+      }
+      return "";
+    }
+
+    function buildAggregatedText(rawText, mode) {
+      if (mode === "full" || !rawText) return rawText;
+
+      const blocks = parsePoemBlocks(rawText, "");
+      if (blocks.length === 0) return rawText;
+
+      const titleMap = {
+        original: "原文集約",
+        reading: "読み集約",
+        hiragana: "読みひらがな集約",
+        translation: "意訳集約"
+      };
+
+      let usedReadingFallback = false;
+      const results = [];
+
+      for (const b of blocks) {
+        const poetMatch = b.block.match(/【詠み人】\s*([^\n]+)/);
+        const poetName = poetMatch ? poetMatch[1].trim() : "";
+
+        let val = extractFieldFlexible(b.block, mode);
+        if (!val && mode === "hiragana") {
+          val = extractFieldFlexible(b.block, "reading");
+          if (val) usedReadingFallback = true;
+        }
+        if (!val) continue;
+
+        const numLabel = `${String(b.num).padStart(4, "0")}番`;
+        results.push(
+          poetName ? `${numLabel}（${poetName}）\n${val}` : `${numLabel}\n${val}`
         );
       }
-      updateHeaders();
-      renderTable();
+
+      if (results.length === 0) {
+        return `このテキストには該当する欄が見つかりませんでした。`;
+      }
+
+      const headerLines = [
+        EQ_LINE,
+        `万葉集 ${titleMap[mode]}（${results.length}首）`
+      ];
+      if (mode === "hiragana" && usedReadingFallback) {
+        headerLines.push("※【読みひらがな】欄がないため【読み】を参考表示しています");
+      }
+      headerLines.push(EQ_LINE, "");
+
+      return headerLines.join("\n") + results.join("\n\n" + DASH_LINE + "\n\n");
     }
 
-    function renderTable() {
-      if (state.filtered.length === 0) {
-        el.tableBody.innerHTML = `<tr><td colspan="4">該当するデータがありません。</td></tr>`;
+    function applyPreviewMode(mode) {
+      state.previewMode = mode;
+      const buttons = el.previewToolbar.querySelectorAll("button[data-mode]");
+      buttons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mode === mode);
+      });
+
+      const modeLabelMap = {
+        full: "",
+        original: " - 原文集約",
+        reading: " - 読み集約",
+        hiragana: " - 読みひらがな集約",
+        translation: " - 意訳集約"
+      };
+      const fileSuffixMap = {
+        full: "",
+        original: "_原文集約",
+        reading: "_読み集約",
+        hiragana: "_読みひらがな集約",
+        translation: "_意訳集約"
+      };
+
+      const aggregated = buildAggregatedText(state.rawPreviewText, mode);
+      state.currentPreviewText = aggregated;
+      el.previewTitle.textContent = `${state.basePreviewTitle}${modeLabelMap[mode] || ""}`;
+      el.previewContent.textContent = aggregated;
+      el.previewBackdrop.querySelector(".preview-body").scrollTop = 0;
+
+      el.downloadPreviewBtn.dataset.filename = state.basePreviewFilename.replace(
+        /\.txt$/i,
+        `${fileSuffixMap[mode] || ""}.txt`
+      );
+    }
+
+    function extractSongNumbersFromText(text, poetName) {
+      const blocks = parsePoemBlocks(text, poetName);
+      if (blocks.length) {
+        return Array.from(new Set(blocks.map((b) => b.num))).sort((a, b) => a - b);
+      }
+      const found = new Set();
+      const re = /0*([1-9]\d{0,3})\s*(?:番|首)/g;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        found.add(Number(m[1]));
+      }
+      return Array.from(found).sort((a, b) => a - b);
+    }
+
+    async function ensureSongNumbersLoaded() {
+      const missing = state.poets.filter((p) => p.songNumbers.length === 0 && p.minSong === 999999);
+      if (missing.length === 0) {
+        state.numbersScanned = true;
         return;
       }
 
-      if (state.sortMode === "poet") {
-        el.tableBody.innerHTML = state.filtered.map((p) => `
-          <tr>
-            <td class="col-rank">${escapeHtml(p.rank)}位</td>
-            <td>${escapeHtml(p.poet)}</td>
-            <td class="col-count">${escapeHtml(p.count)}首</td>
-            <td class="col-op">
-              <div class="op-stack">
-                <button class="btn-sm btn-preview" type="button" data-action="preview-poet" data-file="${escapeHtml(p.file)}" data-name="${escapeHtml(p.poet)}">プレビュー</button>
-                <button class="btn-sm btn-download" type="button" data-action="dl-poet" data-file="${escapeHtml(p.file)}" data-name="${escapeHtml(p.poet)}">ダウンロード</button>
-              </div>
-            </td>
-          </tr>
-        `).join("");
-      } else {
-        el.tableBody.innerHTML = state.filtered.map((s, idx) => `
-          <tr>
-            <td class="col-rank">${escapeHtml(s.numLabel)}</td>
-            <td>${escapeHtml(s.title)}</td>
-            <td class="col-count">${escapeHtml(s.poet)}</td>
-            <td class="col-op">
-              <div class="op-stack">
-                <button class="btn-sm btn-preview" type="button" data-action="preview-song" data-idx="${idx}">プレビュー</button>
-                <button class="btn-sm btn-download" type="button" data-action="dl-song" data-idx="${idx}">ダウンロード</button>
-              </div>
-            </td>
-          </tr>
-        `).join("");
-      }
-    }
+      const concurrency = 12;
+      let cursor = 0;
 
-    async function fetchPoetText(file) {
-      const res = await fetch(resolveFileUrl(file), { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return await res.text();
-    }
-
-    function downloadText(filename, text) {
-      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(a.href);
-    }
-
-    function openModal(title, filename, text) {
-      state.modalTitle = title;
-      state.modalFilename = filename;
-      state.modalText = text;
-      el.modalTitle.textContent = title;
-      el.modalBody.textContent = text;
-      el.modalBody.scrollTop = 0;
-      el.modalBackdrop.classList.add("open");
-    }
-
-    // 範囲指定されたテキストを生成する共通関数
-    async function getRangeTextData() {
-      await ensureSongsLoaded();
-      const start = parseInt(el.rangeStart.value, 10);
-      const end = parseInt(el.rangeEnd.value, 10);
-
-      if (isNaN(start) || isNaN(end)) {
-        alert("歌番号を正しく入力してください。");
-        return null;
-      }
-      if (start > end) {
-        alert("開始番号は終了番号以下にしてください。");
-        return null;
-      }
-
-      const targeted = state.songs.filter(s => s.num >= start && s.num <= end);
-      if (targeted.length === 0) {
-        alert(`${start}番から${end}番の範囲に該当する歌がありません。`);
-        return null;
-      }
-
-      const startLabel = String(start).padStart(4, "0");
-      const endLabel = String(end).padStart(4, "0");
-      const filename = `万葉集_${startLabel}番〜${endLabel}番_${targeted.length}首.txt`;
-      const title = `歌番号 ${startLabel}番〜${endLabel}番（計 ${targeted.length}首）`;
-
-      const separator = "\n\n============================================\n\n";
-      const combinedText = `万葉集 歌番号範囲指定テキスト（${startLabel}番〜${endLabel}番・計 ${targeted.length}首）\n\n` +
-        targeted.map(s => s.text).join(separator);
-
-      return { title, filename, text: combinedText };
-    }
-
-    // 範囲でプレビューボタン
-    el.rangePreviewBtn.addEventListener("click", async () => {
-      const originalText = el.rangePreviewBtn.textContent;
-      el.rangePreviewBtn.textContent = "収集中…";
-      el.rangePreviewBtn.disabled = true;
-
-      try {
-        const data = await getRangeTextData();
-        if (data) {
-          openModal(data.title, data.filename, data.text);
+      async function worker() {
+        while (cursor < missing.length) {
+          const poet = missing[cursor++];
+          const text = await fetchPoetText(poet);
+          if (text) {
+            const nums = extractSongNumbersFromText(text, poet.name);
+            if (nums.length) {
+              poet.songNumbers = nums;
+              poet.minSong = nums[0];
+              poet.maxSong = nums[nums.length - 1];
+            }
+          }
         }
-      } catch (err) {
-        alert(`データの取得に失敗しました: ${err.message}`);
-      } finally {
-        el.rangePreviewBtn.textContent = originalText;
-        el.rangePreviewBtn.disabled = false;
-        updateHeaders();
       }
+
+      await Promise.all(Array.from({ length: concurrency }, worker));
+      state.numbersScanned = true;
+    }
+
+    function getFilteredPoets() {
+      const q = state.query.trim().toLowerCase();
+      let list = state.poets.slice();
+
+      if (q) {
+        const qNum = Number(q.replace(/^0+/, ""));
+        const isNumQuery = /^\d+$/.test(q);
+        list = list.filter((p) => {
+          if (p.name.toLowerCase().includes(q)) return true;
+          if (isNumQuery && p.songNumbers.some((n) => n === qNum || String(n).padStart(4, "0").includes(q))) {
+            return true;
+          }
+          const cachedText = state.textCache.get(p.name);
+          if (cachedText && cachedText.toLowerCase().includes(q)) return true;
+          return false;
+        });
+      }
+
+      if (state.sortMode === "number") {
+        list.sort((a, b) => (a.minSong - b.minSong) || (a.rank - b.rank));
+      } else {
+        list.sort((a, b) => a.rank - b.rank);
+      }
+
+      return list;
+    }
+
+    function updateSortButtons() {
+      if (state.sortMode === "poet") {
+        el.sortPoetBtn.className = "dark";
+        el.sortNumberBtn.className = "";
+      } else {
+        el.sortPoetBtn.className = "";
+        el.sortNumberBtn.className = "dark";
+      }
+    }
+
+    function renderTable() {
+      updateSortButtons();
+      const filtered = getFilteredPoets();
+      el.statusLine.textContent = `収録詠み人：${state.poets.length}名（表示中：${filtered.length}名）`;
+
+      if (filtered.length === 0) {
+        el.tableBody.innerHTML = `<tr><td colspan="4" class="empty-msg">該当するデータがありません。</td></tr>`;
+        return;
+      }
+
+      el.tableBody.innerHTML = "";
+      filtered.forEach((p, i) => {
+        const rankLabel = state.sortMode === "number"
+          ? (p.minSong < 999999 ? `${p.minSong}番〜` : `${i + 1}位`)
+          : `${p.rank}位`;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${escapeHtml(rankLabel)}</td>
+          <td>${escapeHtml(p.name)}</td>
+          <td>${p.count}首</td>
+          <td>
+            <div class="actions">
+              <button type="button" data-action="preview">プレビュー</button>
+              <button type="button" class="dark" data-action="download">ダウンロード</button>
+            </div>
+          </td>
+        `;
+        tr.querySelector('[data-action="preview"]').addEventListener("click", () => previewPoet(p));
+        tr.querySelector('[data-action="download"]').addEventListener("click", () => downloadPoet(p));
+        el.tableBody.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function openPreview(title, text, filename) {
+      state.basePreviewTitle = title;
+      state.rawPreviewText = text;
+      state.basePreviewFilename = filename;
+      el.previewBackdrop.classList.add("open");
+      applyPreviewMode("full");
+    }
+
+    function closePreview() {
+      el.previewBackdrop.classList.remove("open");
+      el.previewContent.textContent = "";
+      state.rawPreviewText = "";
+      state.currentPreviewText = "";
+    }
+
+    function triggerDownload(text, filename) {
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    async function previewPoet(poet) {
+      const text = await fetchPoetText(poet);
+      const output = text || `【${poet.name}】\nテキストファイルを読み込めませんでした。`;
+      openPreview(`${poet.name}（${poet.count}首）`, output, `manyoshu_${poet.name}.txt`);
+    }
+
+    async function downloadPoet(poet) {
+      const text = await fetchPoetText(poet);
+      const output = text || `【${poet.name}】\nテキストファイルを読み込めませんでした。`;
+      triggerDownload(output, `manyoshu_${poet.name}.txt`);
+    }
+
+    function getRangeValues() {
+      const rawStart = Number(el.rangeStart.value);
+      const rawEnd = Number(el.rangeEnd.value);
+      const start = Math.max(1, Number.isFinite(rawStart) && rawStart > 0 ? rawStart : DEFAULT_RANGE_START);
+      const end = Math.max(start, Number.isFinite(rawEnd) && rawEnd > 0 ? rawEnd : DEFAULT_RANGE_END);
+      return { start, end };
+    }
+
+    async function buildRangeSummary(start, end) {
+      const q = state.query.trim().toLowerCase();
+      const targetPoets = q
+        ? state.poets.filter((p) => p.name.toLowerCase().includes(q))
+        : state.poets;
+
+      const candidatePoets = targetPoets.filter((p) => {
+        if (p.songNumbers.length) {
+          return p.songNumbers.some((n) => n >= start && n <= end);
+        }
+        if (p.minSong < 999999) {
+          return p.minSong <= end && p.maxSong >= start;
+        }
+        return true;
+      });
+
+      const sections = [];
+      const concurrency = 8;
+      let cursor = 0;
+
+      async function worker() {
+        while (cursor < candidatePoets.length) {
+          const poet = candidatePoets[cursor++];
+          const text = await fetchPoetText(poet);
+          if (!text) continue;
+
+          const blocks = parsePoemBlocks(text, poet.name).filter(
+            (b) => b.num >= start && b.num <= end
+          );
+          if (blocks.length > 0) {
+            sections.push({
+              rank: poet.rank,
+              minNum: blocks[0].num,
+              text: formatPoetSection(poet.name, blocks)
+            });
+          }
+        }
+      }
+
+      await Promise.all(Array.from({ length: concurrency }, worker));
+
+      if (sections.length === 0) {
+        return `${start}番から${end}番の範囲に該当する歌がありません。`;
+      }
+
+      sections.sort((a, b) => (a.minNum - b.minNum) || (a.rank - b.rank));
+      return sections.map((s) => s.text).join("\n\n\n");
+    }
+
+    function resetRangeInputs() {
+      el.rangeStart.value = String(DEFAULT_RANGE_START);
+      el.rangeEnd.value = String(DEFAULT_RANGE_END);
+    }
+
+    function clearSearchInput() {
+      state.query = "";
+      el.searchInput.value = "";
+      renderTable();
+      el.searchInput.focus();
+    }
+
+    function clearAllConditions() {
+      resetRangeInputs();
+      state.query = "";
+      el.searchInput.value = "";
+      state.sortMode = "poet";
+      closePreview();
+      renderTable();
+    }
+
+    el.previewToolbar.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-mode]");
+      if (!btn) return;
+      applyPreviewMode(btn.dataset.mode);
     });
 
-    // 範囲でダウンロードボタン
-    el.rangeDownloadBtn.addEventListener("click", async () => {
-      const originalText = el.rangeDownloadBtn.textContent;
-      el.rangeDownloadBtn.textContent = "収集中…";
-      el.rangeDownloadBtn.disabled = true;
+    el.resetRangeBtn.addEventListener("click", resetRangeInputs);
+    el.clearSearchBtn.addEventListener("click", clearSearchInput);
+    el.clearAllBtn.addEventListener("click", clearAllConditions);
 
-      try {
-        const data = await getRangeTextData();
-        if (data) {
-          downloadText(data.filename, data.text);
-        }
-      } catch (err) {
-        alert(`データの取得に失敗しました: ${err.message}`);
-      } finally {
-        el.rangeDownloadBtn.textContent = originalText;
-        el.rangeDownloadBtn.disabled = false;
-        updateHeaders();
-      }
+    el.searchInput.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      renderTable();
     });
 
     el.sortPoetBtn.addEventListener("click", () => {
       state.sortMode = "poet";
-      applyFilter();
+      renderTable();
     });
 
-    el.sortNumBtn.addEventListener("click", async () => {
+    el.sortNumberBtn.addEventListener("click", async () => {
       state.sortMode = "number";
-      updateHeaders();
-      await ensureSongsLoaded();
-      applyFilter();
+      const hasAnyNumbers = state.poets.some((p) => p.songNumbers.length > 0 || p.minSong < 999999);
+      if (!hasAnyNumbers && !state.numbersScanned) {
+        el.statusLine.textContent = `収録詠み人：${state.poets.length}名（歌番号を解析中…）`;
+        await ensureSongNumbersLoaded();
+      }
+      renderTable();
     });
 
-    el.searchInput.addEventListener("input", applyFilter);
+    el.rangePreviewBtn.addEventListener("click", async () => {
+      const { start, end } = getRangeValues();
+      openPreview(`歌番号 ${start}〜${end} 番の範囲プレビュー`, "集計・抽出中…", `manyoshu_${start}-${end}.txt`);
+      const text = await buildRangeSummary(start, end);
+      openPreview(`歌番号 ${start}〜${end} 番の範囲プレビュー`, text, `manyoshu_${start}-${end}.txt`);
+    });
 
-    el.tableBody.addEventListener("click", async (e) => {
-      const btn = e.target.closest("button[data-action]");
-      if (!btn) return;
-      const action = btn.dataset.action;
+    el.rangeDownloadBtn.addEventListener("click", async () => {
+      const { start, end } = getRangeValues();
+      const text = await buildRangeSummary(start, end);
+      triggerDownload(text, `manyoshu_${start}-${end}.txt`);
+    });
 
-      if (action === "preview-poet" || action === "dl-poet") {
-        const file = btn.dataset.file;
-        const name = btn.dataset.name;
-        try {
-          const text = await fetchPoetText(file);
-          if (action === "preview-poet") {
-            openModal(`${name}（プレビュー）`, `${name}.txt`, text);
-          } else {
-            downloadText(`${name}.txt`, text);
-          }
-        } catch (err) {
-          alert(`読み込みに失敗しました：${err.message}`);
-        }
-      } else if (action === "preview-song" || action === "dl-song") {
-        const song = state.filtered[Number(btn.dataset.idx)];
-        if (!song) return;
-        const filename = `万葉集_${song.numLabel}_${song.poet}.txt`.replace(/[\\/:*?"<>|]/g, "_");
-        if (action === "preview-song") {
-          openModal(`${song.numLabel} ${song.poet}（プレビュー）`, filename, song.text);
-        } else {
-          downloadText(filename, song.text);
-        }
+    el.downloadPreviewBtn.addEventListener("click", () => {
+      if (!state.currentPreviewText) return;
+      const filename = el.downloadPreviewBtn.dataset.filename || state.basePreviewFilename;
+      triggerDownload(state.currentPreviewText, filename);
+    });
+
+    el.closePreviewBtn.addEventListener("click", closePreview);
+
+    el.previewBackdrop.addEventListener("click", (e) => {
+      if (e.target === el.previewBackdrop) closePreview();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && el.previewBackdrop.classList.contains("open")) {
+        closePreview();
       }
     });
 
-    el.modalDownloadBtn.addEventListener("click", () => {
-      downloadText(state.modalFilename, state.modalText);
-    });
-    el.modalCloseBtn.addEventListener("click", () => {
-      el.modalBackdrop.classList.remove("open");
-    });
-    el.modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === el.modalBackdrop) el.modalBackdrop.classList.remove("open");
-    });
-
-    loadIndex().catch((err) => {
-      el.summaryText.textContent = `目録の読み込みに失敗しました（${err.message}）`;
-      el.tableBody.innerHTML = `<tr><td colspan="4">./検索結果/index.json を確認してください。</td></tr>`;
-    });
+    (async () => {
+      try {
+        state.poets = await loadIndexJson();
+        renderTable();
+      } catch (err) {
+        el.statusLine.textContent = "収録詠み人：0名（表示中：0名）";
+        el.tableBody.innerHTML = `<tr><td colspan="4" class="empty-msg">${escapeHtml(err.message)}</td></tr>`;
+      }
+    })();
   </script>
 </body>
 </html>
