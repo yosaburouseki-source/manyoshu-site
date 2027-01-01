@@ -71,6 +71,12 @@
       color: #fff;
       font-weight: 700;
     }
+    .btn.accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
     .btn.active {
       background: var(--accent);
       border-color: var(--accent);
@@ -86,6 +92,41 @@
       color: var(--muted);
       margin-bottom: 16px;
       font-size: 0.95rem;
+    }
+    /* 範囲指定パネル */
+    .range-box {
+      background: #efeae0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .range-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #3d352e;
+    }
+    .range-inputs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .range-num-input {
+      width: 80px;
+      padding: 8px 10px;
+      font-size: 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      text-align: center;
+    }
+    .range-text {
+      font-size: 0.92rem;
+      color: var(--ink);
     }
     .toolbar {
       display: flex;
@@ -212,6 +253,19 @@
     <h1>万葉集 詠み人別テキスト ダウンロード</h1>
     <div class="summary" id="summaryText">読み込み中…</div>
 
+    <!-- 歌番号範囲指定エリア -->
+    <div class="range-box">
+      <span class="range-title">歌番号で範囲指定：</span>
+      <div class="range-inputs">
+        <input type="number" id="rangeStart" class="range-num-input" placeholder="開始" min="1" value="1">
+        <span class="range-text">番 から</span>
+        <input type="number" id="rangeEnd" class="range-num-input" placeholder="終了" min="1" value="50">
+        <span class="range-text">番 まで</span>
+      </div>
+      <button id="rangePreviewBtn" class="btn accent" type="button">範囲でプレビュー</button>
+      <button id="rangeDownloadBtn" class="btn" type="button">範囲でダウンロード</button>
+    </div>
+
     <div class="toolbar">
       <input
         id="searchInput"
@@ -275,7 +329,11 @@
       modalTitle: document.getElementById("modalTitle"),
       modalBody: document.getElementById("modalBody"),
       modalDownloadBtn: document.getElementById("modalDownloadBtn"),
-      modalCloseBtn: document.getElementById("modalCloseBtn")
+      modalCloseBtn: document.getElementById("modalCloseBtn"),
+      rangeStart: document.getElementById("rangeStart"),
+      rangeEnd: document.getElementById("rangeEnd"),
+      rangePreviewBtn: document.getElementById("rangePreviewBtn"),
+      rangeDownloadBtn: document.getElementById("rangeDownloadBtn")
     };
 
     function escapeHtml(str) {
@@ -481,6 +539,79 @@
       el.modalBody.scrollTop = 0;
       el.modalBackdrop.classList.add("open");
     }
+
+    // 範囲指定されたテキストを生成する共通関数
+    async function getRangeTextData() {
+      await ensureSongsLoaded();
+      const start = parseInt(el.rangeStart.value, 10);
+      const end = parseInt(el.rangeEnd.value, 10);
+
+      if (isNaN(start) || isNaN(end)) {
+        alert("歌番号を正しく入力してください。");
+        return null;
+      }
+      if (start > end) {
+        alert("開始番号は終了番号以下にしてください。");
+        return null;
+      }
+
+      const targeted = state.songs.filter(s => s.num >= start && s.num <= end);
+      if (targeted.length === 0) {
+        alert(`${start}番から${end}番の範囲に該当する歌がありません。`);
+        return null;
+      }
+
+      const startLabel = String(start).padStart(4, "0");
+      const endLabel = String(end).padStart(4, "0");
+      const filename = `万葉集_${startLabel}番〜${endLabel}番_${targeted.length}首.txt`;
+      const title = `歌番号 ${startLabel}番〜${endLabel}番（計 ${targeted.length}首）`;
+
+      const separator = "\n\n============================================\n\n";
+      const combinedText = `万葉集 歌番号範囲指定テキスト（${startLabel}番〜${endLabel}番・計 ${targeted.length}首）\n\n` +
+        targeted.map(s => s.text).join(separator);
+
+      return { title, filename, text: combinedText };
+    }
+
+    // 範囲でプレビューボタン
+    el.rangePreviewBtn.addEventListener("click", async () => {
+      const originalText = el.rangePreviewBtn.textContent;
+      el.rangePreviewBtn.textContent = "収集中…";
+      el.rangePreviewBtn.disabled = true;
+
+      try {
+        const data = await getRangeTextData();
+        if (data) {
+          openModal(data.title, data.filename, data.text);
+        }
+      } catch (err) {
+        alert(`データの取得に失敗しました: ${err.message}`);
+      } finally {
+        el.rangePreviewBtn.textContent = originalText;
+        el.rangePreviewBtn.disabled = false;
+        updateHeaders();
+      }
+    });
+
+    // 範囲でダウンロードボタン
+    el.rangeDownloadBtn.addEventListener("click", async () => {
+      const originalText = el.rangeDownloadBtn.textContent;
+      el.rangeDownloadBtn.textContent = "収集中…";
+      el.rangeDownloadBtn.disabled = true;
+
+      try {
+        const data = await getRangeTextData();
+        if (data) {
+          downloadText(data.filename, data.text);
+        }
+      } catch (err) {
+        alert(`データの取得に失敗しました: ${err.message}`);
+      } finally {
+        el.rangeDownloadBtn.textContent = originalText;
+        el.rangeDownloadBtn.disabled = false;
+        updateHeaders();
+      }
+    });
 
     el.sortPoetBtn.addEventListener("click", () => {
       state.sortMode = "poet";
