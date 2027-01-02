@@ -17,7 +17,7 @@
       --btn-dark: #38332c;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -293,8 +293,8 @@
         <div class="topbar-sub">文学アーカイブ・Mixed-Media絵画・手仕事・歌と語りのマガジンはこちら</div>
       </div>
       <div class="topbar-links">
-        <a class="link-btn dark" href="https://note.com/" target="_blank" rel="noopener">noteマガジンを見る</a>
-        <a class="link-btn light" href="https://nagayakobo.stores.jp/" target="_blank" rel="noopener">STORESショップ</a>
+        <a class="link-btn dark" href="https://note.com/rapid_flax1230" target="_blank" rel="noopener noreferrer">noteマガジンを見る</a>
+        <a class="link-btn light" href="https://nagayakobo.stores.jp/" target="_blank" rel="noopener noreferrer">STORESショップ</a>
       </div>
     </div>
 
@@ -538,6 +538,10 @@
       return "";
     }
 
+    function sortBlocksAsc(blocks) {
+      return blocks.slice().sort((a, b) => (a.num - b.num) || String(a.block).localeCompare(String(b.block), "ja"));
+    }
+
     function parsePoemBlocks(text, fallbackPoetName) {
       if (!text) return [];
       const normalized = text.replace(/\r\n/g, "\n");
@@ -557,7 +561,7 @@
           const cleanBlock = rawBlock.replace(/\n={10,}\s*$/, "").trim();
           blocks.push({ num, block: cleanBlock });
         }
-        return blocks;
+        return sortBlocksAsc(blocks);
       }
 
       const numMatch = body.match(/0*([1-9]\d{0,3})\s*(?:番|首)/);
@@ -571,14 +575,15 @@
     }
 
     function formatPoetSection(poetName, blocks) {
+      const sorted = sortBlocksAsc(blocks);
       const header = [
         EQ_LINE,
         `万葉集 詠み人別歌集：${poetName}`,
-        `収録首数：${blocks.length}首`,
+        `収録首数：${sorted.length}首`,
         EQ_LINE
       ].join("\n");
 
-      const content = blocks.map((b) => b.block).join("\n\n");
+      const content = sorted.map((b) => b.block).join("\n\n");
       return `${header}\n\n${content}`;
     }
 
@@ -638,10 +643,20 @@
     }
 
     function buildAggregatedText(rawText, mode) {
-      if (mode === "full" || !rawText) return rawText;
+      if (!rawText) return rawText;
 
       const blocks = parsePoemBlocks(rawText, "");
       if (blocks.length === 0) return rawText;
+
+      if (mode === "full") {
+        const headerMatch = rawText.match(/^(={10,}\n万葉集\s*詠み人別歌集[^\n]*\n収録首数[^\n]*\n={10,}\n*)/m);
+        if (headerMatch) {
+          const poetMatch = headerMatch[1].match(/万葉集\s*詠み人別歌集：([^\n]+)/);
+          const poetName = poetMatch ? poetMatch[1].trim() : "";
+          return formatPoetSection(poetName, blocks);
+        }
+        return blocks.map((b) => b.block).join("\n\n");
+      }
 
       const titleMap = {
         original: "原文集約",
@@ -671,7 +686,7 @@
       }
 
       if (results.length === 0) {
-        return `このテキストには該当する欄が見つかりませんでした。`;
+        return "このテキストには該当する欄が見つかりませんでした。";
       }
 
       const headerLines = [
@@ -915,8 +930,8 @@
           const text = await fetchPoetText(poet);
           if (!text) continue;
 
-          const blocks = parsePoemBlocks(text, poet.name).filter(
-            (b) => b.num >= start && b.num <= end
+          const blocks = sortBlocksAsc(
+            parsePoemBlocks(text, poet.name).filter((b) => b.num >= start && b.num <= end)
           );
           if (blocks.length > 0) {
             sections.push({
